@@ -637,3 +637,64 @@ input, textarea { font-family: inherit; }
 .preopen-opening .preopen-banner-icon::after { content: ' → 🔓'; }
 .preopen-opening .preopen-banner-title { animation: pulse-text .5s ease 3; }
 @keyframes pulse-text { 50% { transform: scale(1.05); } }
+
+/* ===== 운영 조건 ===== */
+.operation-rules { display: flex; flex-direction: column; gap: 8px; }
+.rule-item {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 13px; color: #555; line-height: 1.6;
+}
+.rule-badge {
+  flex-shrink: 0; font-size: 11px; font-weight: 600; color: #fff;
+  background: #888; border-radius: 4px; padding: 1px 6px;
+}
+
+/* ===== 실전 관찰 카드 ===== */
+.section-desc { font-size: 13px; color: #888; margin-bottom: 12px; }
+.sub-heading { font-size: 14px; font-weight: 700; color: #191919; margin: 16px 0 8px; }
+
+.observation-cards { display: flex; flex-direction: column; gap: 10px; }
+.obs-card {
+  display: flex; gap: 10px; padding: 12px; background: #f8f9fb;
+  border-radius: 10px; border: 1px solid #eee;
+}
+.obs-icon { font-size: 20px; flex-shrink: 0; }
+.obs-body strong { font-size: 13px; color: #191919; display: block; margin-bottom: 2px; }
+.obs-body p { font-size: 12px; color: #666; margin: 0; line-height: 1.5; }
+
+.text-green { color: #03C75A !important; font-weight: 600; }
+
+/* ===== API≠페이지 (차단 상태) ===== */
+.blocked-state-page { padding: 0 4px; }
+.blocked-split {
+  display: flex; gap: 8px; align-items: stretch; margin-bottom: 12px;
+}
+.blocked-panel {
+  flex: 1; padding: 12px; border-radius: 10px; min-width: 0;
+}
+.blocked-panel h4 { font-size: 12px; margin-bottom: 8px; }
+.blocked-api { background: #e8f5e9; border: 1px solid #c8e6c9; }
+.blocked-page { background: #ffebee; border: 1px solid #ffcdd2; }
+.blocked-vs {
+  display: flex; align-items: center; font-size: 24px; font-weight: 700;
+  color: #FF4D4D; flex-shrink: 0; padding: 0 2px;
+}
+.blocked-status {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 10px; margin-bottom: 8px;
+}
+.blocked-status.ok { background: #03C75A; color: #fff; }
+.blocked-status.err { background: #FF4D4D; color: #fff; }
+.blocked-code {
+  font-size: 10px; background: rgba(0,0,0,.05); border-radius: 6px;
+  padding: 8px; overflow-x: auto; white-space: pre; margin-bottom: 8px;
+}
+.blocked-code code { font-size: 10px; }
+.blocked-verdict { font-size: 12px; font-weight: 600; margin: 0; }
+.blocked-error-box {
+  text-align: center; padding: 16px 8px; background: #fff;
+  border-radius: 8px; margin-bottom: 8px;
+}
+.blocked-error-icon { font-size: 32px; margin-bottom: 4px; }
+.blocked-error-box strong { font-size: 12px; display: block; color: #191919; }
+.blocked-error-box p { font-size: 11px; color: #888; margin: 2px 0 0; }

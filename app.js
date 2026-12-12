@@ -334,6 +334,7 @@ function simulatePage(state) {
     open:    { btn: 'btnPageOpen',    overlay: null },
     preopen: { btn: 'btnPagePreopen', overlay: 'closedPreopen' },
     closed:  { btn: 'btnPageClosed',  overlay: 'closedInvalidBusiness' },
+    blocked: { btn: 'btnPageBlocked', overlay: 'closedBlocked' },
     login:   { btn: 'btnPageLogin',   overlay: 'closedLogin' },
   };
 
@@ -365,6 +366,22 @@ function simulatePage(state) {
       console.log('_JS_UI_READY: calendar_days=0, time_slots=0 → false (UI 준비 안됨)');
 
       startPreopenCountdown();
+
+    } else if (state === 'blocked') {
+      console.log('%c[API≠페이지] 빈자리 있지만 페이지 차단', 'color: #FF8A00; font-weight: bold;');
+      console.log('%c[GraphQL] opName=hourlySchedule → 정상 응답', 'color: #1976D2; font-weight: bold;');
+      console.log(JSON.stringify({
+        data: { schedule: { bizItemSchedule: { hourly: [
+          { unitStartTime: '2026-12-14 15:00:00', unitStock: 4, unitBookingCount: 2, isUnitSaleDay: true },
+          { unitStartTime: '2026-12-14 15:30:00', unitStock: 4, unitBookingCount: 3, isUnitSaleDay: true },
+        ] } } }
+      }, null, 2));
+      console.log('%c[FE] 잔여석: 15:00=2석, 15:30=1석 (총 3석)', 'color: #03C75A;');
+      console.log('');
+      console.log('%c[페이지 접근] 302 → /error/ticket?type=InvalidBusiness', 'color: #FF4D4D; font-weight: bold;');
+      console.log('⚠️ API는 빈자리를 반환하지만 페이지 노출은 업주가 별도로 관리');
+      console.log('⚠️ 단순 HTTP GET으로는 열림/닫힘 판별 불가 (항상 200)');
+      console.log('⚠️ 실전: 취소석 1~2시간 쌓인 후 운영 측이 수동으로 한꺼번에 오픈');
 
     } else if (state === 'closed') {
       console.log('%c[리다이렉트] 닫힌 페이지 감지', 'color: #FF4D4D; font-weight: bold;');

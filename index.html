@@ -34,6 +34,7 @@
           <button class="closed-sim-btn active" id="btnPageOpen" onclick="simulatePage('open')">열린 (예약 가능)</button>
           <button class="closed-sim-btn" id="btnPagePreopen" onclick="simulatePage('preopen')">닫힌 (오픈 전)</button>
           <button class="closed-sim-btn" id="btnPageClosed" onclick="simulatePage('closed')">운영 종료</button>
+          <button class="closed-sim-btn" id="btnPageBlocked" onclick="simulatePage('blocked')">API≠페이지</button>
           <button class="closed-sim-btn" id="btnPageLogin" onclick="simulatePage('login')">로그인 필요</button>
         </div>
       </div>
@@ -208,6 +209,57 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
         </div>
       </div>
 
+      <!-- ===== API≠페이지 (빈자리 있지만 페이지 차단) ===== -->
+      <div class="closed-page-overlay" id="closedBlocked">
+        <div class="closed-page-content">
+          <div class="blocked-state-page">
+            <div class="blocked-split">
+              <div class="blocked-panel blocked-api">
+                <h4>📡 API 응답 (schedule)</h4>
+                <div class="blocked-status ok">정상 (200)</div>
+                <pre class="blocked-code"><code>hourly: [
+  { unitStartTime: "15:00",
+    unitStock: 4,
+    unitBookingCount: 2,
+    → <span class="text-green">잔여 2석</span> },
+  { unitStartTime: "15:30",
+    unitStock: 4,
+    unitBookingCount: 3,
+    → <span class="text-green">잔여 1석</span> }
+]</code></pre>
+                <p class="blocked-verdict">✅ 빈자리 존재 (3석)</p>
+              </div>
+              <div class="blocked-vs">≠</div>
+              <div class="blocked-panel blocked-page">
+                <h4>🌐 페이지 상태</h4>
+                <div class="blocked-status err">차단됨</div>
+                <div class="blocked-error-box">
+                  <div class="blocked-error-icon">🚫</div>
+                  <strong>운영하지 않는 예매 페이지입니다</strong>
+                  <p>업체가 예약 노출을 닫음</p>
+                </div>
+                <p class="blocked-verdict">❌ 예약 불가</p>
+              </div>
+            </div>
+            <div class="closed-detect-box" style="margin-top:16px">
+              <strong>왜 이런 상태가 발생하는가?</strong>
+              <pre>// 1. API(schedule/hourlySchedule)는 DB의 슬롯 데이터를 직접 반환
+// 2. 페이지 노출은 업주가 파트너센터에서 별도로 on/off
+// 3. 취소로 빈자리 생겨도, 업주가 열기 전까지 페이지는 닫힌 상태
+//
+// 결과: 모니터링 봇은 "빈자리 있음"을 감지하지만
+//       실제 예약 페이지에 접근하면 오류 페이지로 리다이렉트
+//
+// 실전 관찰: 취소석 1~2시간 쌓인 후
+//            운영 측이 수동으로 한꺼번에 오픈
+//
+// 판별 한계: 단순 HTTP 요청(GET URL)으로는
+//            열림/닫힘 판별 불가 (항상 200 반환)</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ===== 로그인 필요 ===== -->
       <div class="closed-page-overlay" id="closedLogin">
         <div class="closed-page-content">
@@ -336,6 +388,17 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
         </div>
       </section>
       <div class="divider-thick"></div>
+
+      <section class="section-block">
+        <h3 class="section-label">운영 조건</h3>
+        <div class="operation-rules">
+          <div class="rule-item"><span class="rule-badge">제한</span> 기간 내 1인 1매 · 1회 예약</div>
+          <div class="rule-item"><span class="rule-badge">결제</span> 1 ID당 1회 결제</div>
+          <div class="rule-item"><span class="rule-badge">확인</span> 입장 시 실물/모바일 신분증 + 본인 명의 예약 화면 제시</div>
+          <div class="rule-item"><span class="rule-badge">계정</span> 실명 인증 1인 최대 3계정, 네이버페이 1인 1계정</div>
+        </div>
+      </section>
+      <div class="divider"></div>
 
       <section class="section-block">
         <h3 class="section-label">약관 동의</h3>
@@ -1338,7 +1401,82 @@ Event: BOOKING_CANCELLED
         </div>
 
         <div class="compare-section">
-          <h3 class="compare-heading">7. URL 패턴</h3>
+          <h3 class="compare-heading">7. 실전 관찰 데이터 (치이카와샵 용산점 2026-12)</h3>
+          <p class="section-desc">실제 예약 모니터링에서 관찰된 데이터 (직접 확인 기준)</p>
+
+          <h4 class="sub-heading">소진 속도</h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr><th>오픈 시각</th><th>풀린 자리</th><th>소진 시간</th><th>초당 처리</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>05:05</td><td>17석</td><td class="text-red">22초 이내</td><td>~0.77석/초</td></tr>
+                <tr><td>10:27</td><td>8석</td><td class="text-red">4초 이내</td><td>~2.0석/초</td></tr>
+                <tr><td>14:04</td><td>4석</td><td class="text-red">1~2초 이내</td><td>~2~4석/초</td></tr>
+                <tr><td>07:14~12:15</td><td>각 1석 (6건)</td><td>8~14초</td><td>경쟁 적음</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="sub-heading">열림·닫힘 동작 (직접 확인)</h4>
+          <div class="observation-cards">
+            <div class="obs-card">
+              <div class="obs-icon">🔴</div>
+              <div class="obs-body">
+                <strong>업체 단위 비노출</strong>
+                <p>매장이 예약을 닫으면 상품 하나가 아니라 업체 페이지 전체가 비노출. 오류 페이지 → "운영하지 않는 예매페이지"</p>
+              </div>
+            </div>
+            <div class="obs-card">
+              <div class="obs-icon">⚠️</div>
+              <div class="obs-body">
+                <strong>API와 페이지 상태 불일치</strong>
+                <p>페이지가 닫혀 있어도 API에서는 빈자리가 보인다 → "자리는 있는데 페이지가 막힌" 상태 발생</p>
+              </div>
+            </div>
+            <div class="obs-card">
+              <div class="obs-icon">🔄</div>
+              <div class="obs-body">
+                <strong>수동 재오픈</strong>
+                <p>취소석 1~2시간 쌓여도 닫힌 상태 유지. 정해진 시각 없이 운영 측이 수동으로 한꺼번에 오픈 (자동 아님)</p>
+              </div>
+            </div>
+            <div class="obs-card">
+              <div class="obs-icon">🔍</div>
+              <div class="obs-body">
+                <strong>단순 요청으로 판별 불가</strong>
+                <p>스크립트로 URL만 요청하면 열림·닫힘 관계없이 정상 응답 (200). 주소 응답만으로는 판단할 수 없다</p>
+              </div>
+            </div>
+            <div class="obs-card">
+              <div class="obs-icon">🚫</div>
+              <div class="obs-body">
+                <strong>오류 페이지 새로고침 무효</strong>
+                <p>오류 페이지(/error/ticket)에서 새로고침해도 의미 없음. 원래 예약 주소로 다시 들어가야 한다</p>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="sub-heading">보안·매크로 대응 (관찰 기준)</h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr><th>항목</th><th>상태</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>캡차</td><td>❌ 미확인</td><td>예약 단계에서 캡차 미발견</td></tr>
+                <tr><td>대기열</td><td>❌ 없음</td><td>오픈 순간 선착순 처리</td></tr>
+                <tr><td>Rate Limit</td><td>❌ 미발동</td><td>3~10초 간격 며칠 조회 시 403/429 미발생</td></tr>
+                <tr><td>계정 제한</td><td>✅ 1인 3계정</td><td>실명 인증 기준, 네이버페이는 1인 1계정</td></tr>
+                <tr><td>예약 제한</td><td>✅ 1인 1매</td><td>기간 내 1회 예약, 1ID당 1회 결제</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="compare-section">
+          <h3 class="compare-heading">8. URL 패턴</h3>
           <div class="url-patterns">
             <div class="url-row">
               <span class="url-label">GraphQL</span>
