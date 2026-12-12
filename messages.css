@@ -1,0 +1,602 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  color: #191919;
+  background-color: #f5f6f8;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+.app-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #f5f6f8;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Top Bar ===== */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid #e8e8e8;
+  flex-shrink: 0;
+}
+
+.btn-back, .btn-setting {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.btn-back:hover, .btn-setting:hover {
+  background: #f5f5f5;
+}
+
+.top-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* ===== Chat Area ===== */
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+  padding-bottom: 72px;
+}
+
+.chat-bottom-space {
+  height: 20px;
+}
+
+/* ===== Date Divider ===== */
+.date-divider {
+  text-align: center;
+  padding: 16px 0 12px;
+}
+
+.date-divider span {
+  font-size: 12px;
+  color: #999;
+  background: #ecedf0;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+/* ===== Message Row ===== */
+.msg-row {
+  display: flex;
+  margin-bottom: 16px;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.msg-row.user {
+  justify-content: flex-end;
+}
+
+/* Profile Icon */
+.msg-profile {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.profile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.profile-icon.naver {
+  background: #03C75A;
+  color: #fff;
+  font-size: 16px;
+}
+
+.profile-icon.shop {
+  font-size: 20px;
+}
+
+/* Message Content */
+.msg-content {
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.msg-row.user .msg-content {
+  align-items: flex-end;
+}
+
+.msg-sender {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  padding-left: 2px;
+}
+
+.msg-time {
+  font-size: 11px;
+  color: #bbb;
+  padding-left: 2px;
+}
+
+.msg-row.user .msg-time {
+  padding-right: 2px;
+  padding-left: 0;
+}
+
+/* ===== Message Bubbles ===== */
+.msg-bubble {
+  padding: 10px 14px;
+  border-radius: 4px 16px 16px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.msg-bubble.system {
+  background: #fff;
+  color: #333;
+}
+
+.msg-bubble.shop {
+  background: #fff;
+  color: #333;
+}
+
+.msg-bubble.user {
+  background: #03C75A;
+  color: #fff;
+  border-radius: 16px 4px 16px 16px;
+}
+
+.msg-bubble p {
+  margin-bottom: 6px;
+}
+
+.msg-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Message Cards ===== */
+.msg-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* Card Header */
+.card-header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-header.confirm {
+  background: #E8F7EE;
+}
+
+.card-header.reminder {
+  background: #FFF4E5;
+}
+
+.card-header.visit-done {
+  background: #E8F7EE;
+}
+
+.card-header.cancel {
+  background: #FFECEC;
+}
+
+.card-status-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #191919;
+}
+
+/* Card Body */
+.card-body {
+  padding: 16px;
+}
+
+/* Shop Row */
+.card-shop-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-shop-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.card-shop-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-shop-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #191919;
+}
+
+.card-shop-cate {
+  font-size: 12px;
+  color: #888;
+}
+
+/* Detail Rows */
+.card-details {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.detail-label {
+  font-size: 13px;
+  color: #888;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  text-align: right;
+}
+
+.detail-value.highlight {
+  color: #03C75A;
+  font-weight: 700;
+}
+
+.detail-value.line-through {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* Card Actions */
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-btn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.card-btn.outline {
+  background: #fff;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.card-btn.outline:hover {
+  border-color: #999;
+  color: #333;
+}
+
+.card-btn.primary {
+  background: #03C75A;
+  color: #fff;
+}
+
+.card-btn.primary:hover {
+  background: #02b351;
+}
+
+.card-btn.full {
+  flex: none;
+  width: 100%;
+}
+
+/* Card Description */
+.card-desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* ===== Reminder ===== */
+.reminder-countdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.countdown-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FF8A00;
+  background: #FFF4E5;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid #FFD9A0;
+}
+
+.countdown-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* ===== Cancel Notice ===== */
+.cancel-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.cancel-notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cancel-notice span {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.5;
+}
+
+/* ===== Review Card ===== */
+.review-prompt {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #191919;
+}
+
+.review-stars {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.review-star {
+  font-size: 32px;
+  color: #FFCE00;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.review-star:hover {
+  transform: scale(1.15);
+}
+
+.review-star.dim {
+  color: #e0e0e0;
+}
+
+.review-hint {
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.review-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.review-tag {
+  font-size: 12px;
+  color: #666;
+  background: #f5f6f8;
+  padding: 6px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.review-tag:hover {
+  background: #E8F7EE;
+  color: #03C75A;
+}
+
+/* ===== Quick Reserve Card ===== */
+.msg-card.quick-reserve {
+  margin-top: 4px;
+}
+
+.quick-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.quick-date {
+  font-size: 14px;
+  font-weight: 700;
+  color: #191919;
+}
+
+.quick-guest {
+  font-size: 14px;
+  font-weight: 500;
+  color: #03C75A;
+}
+
+/* ===== Coupon Card ===== */
+.msg-card.coupon {
+  background: linear-gradient(135deg, #fff 60%, #f0faf4 100%);
+  border: 1px dashed #c8e6d5;
+}
+
+.coupon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 0;
+}
+
+.coupon-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #03C75A;
+  background: #E8F7EE;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.coupon-expire {
+  font-size: 11px;
+  color: #999;
+}
+
+.coupon-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.coupon-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: #03C75A;
+}
+
+.coupon-won {
+  font-size: 16px;
+  font-weight: 700;
+  color: #03C75A;
+}
+
+.coupon-condition {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 2px;
+}
+
+.coupon-sub {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 14px;
+}
+
+/* ===== Input Bar ===== */
+.input-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-top: 1px solid #e8e8e8;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+}
+
+.input-attach {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.input-field {
+  flex: 1;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  color: #333;
+  background: #f5f6f8;
+  transition: border-color 0.2s;
+}
+
+.input-field:focus {
+  border-color: #03C75A;
+  background: #fff;
+}
+
+.input-field::placeholder {
+  color: #bbb;
+}
+
+.input-send {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
