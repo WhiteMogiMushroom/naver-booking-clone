@@ -15,19 +15,84 @@ const MockServer = {
   bizItemId: '7804183',
   businessTypeId: 12,
 
-  slots: {
-    '2026-12-14 11:30:00': { unitStock: 4, unitBookingCount: 2, isUnitSaleDay: true },
-    '2026-12-14 12:00:00': { unitStock: 4, unitBookingCount: 3, isUnitSaleDay: true },
-    '2026-12-14 12:30:00': { unitStock: 4, unitBookingCount: 1, isUnitSaleDay: true },
-    '2026-12-14 13:00:00': { unitStock: 4, unitBookingCount: 4, isUnitSaleDay: true },
-    '2026-12-14 18:00:00': { unitStock: 4, unitBookingCount: 3, isUnitSaleDay: true },
-    '2026-12-14 18:30:00': { unitStock: 4, unitBookingCount: 1, isUnitSaleDay: true },
-    '2026-12-14 19:00:00': { unitStock: 4, unitBookingCount: 0, isUnitSaleDay: true },
-    '2026-12-14 19:30:00': { unitStock: 4, unitBookingCount: 2, isUnitSaleDay: true },
-    '2026-12-14 20:00:00': { unitStock: 4, unitBookingCount: 1, isUnitSaleDay: true },
-    '2026-12-14 20:30:00': { unitStock: 4, unitBookingCount: 0, isUnitSaleDay: true },
-    '2026-12-14 21:00:00': { unitStock: 4, unitBookingCount: 4, isUnitSaleDay: true },
-    '2026-12-14 21:30:00': { unitStock: 4, unitBookingCount: 4, isUnitSaleDay: true },
+  // 날짜별 슬롯 데이터 (매진 포함)
+  slotsByDate: {
+    '2026-12-14': {
+      '11:30:00': { unitStock: 4, unitBookingCount: 2 },
+      '12:00:00': { unitStock: 4, unitBookingCount: 3 },
+      '12:30:00': { unitStock: 4, unitBookingCount: 1 },
+      '13:00:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '18:00:00': { unitStock: 4, unitBookingCount: 3 },
+      '18:30:00': { unitStock: 4, unitBookingCount: 1 },
+      '19:00:00': { unitStock: 4, unitBookingCount: 0 },
+      '19:30:00': { unitStock: 4, unitBookingCount: 2 },
+      '20:00:00': { unitStock: 4, unitBookingCount: 1 },
+      '20:30:00': { unitStock: 4, unitBookingCount: 0 },
+      '21:00:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '21:30:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+    },
+    '2026-12-15': {
+      '11:30:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '12:00:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '12:30:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '13:00:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '18:00:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '18:30:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '19:00:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '19:30:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '20:00:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '20:30:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '21:00:00': { unitStock: 4, unitBookingCount: 4 },  // 매진
+      '21:30:00': { unitStock: 4, unitBookingCount: 4 },  // 매진 (전 회차 매진)
+    },
+    '2026-12-16': {
+      '11:30:00': { unitStock: 4, unitBookingCount: 0 },
+      '12:00:00': { unitStock: 4, unitBookingCount: 1 },
+      '12:30:00': { unitStock: 4, unitBookingCount: 0 },
+      '13:00:00': { unitStock: 4, unitBookingCount: 2 },
+      '18:00:00': { unitStock: 4, unitBookingCount: 0 },
+      '18:30:00': { unitStock: 4, unitBookingCount: 0 },
+      '19:00:00': { unitStock: 4, unitBookingCount: 1 },
+      '19:30:00': { unitStock: 4, unitBookingCount: 0 },
+      '20:00:00': { unitStock: 4, unitBookingCount: 0 },
+      '20:30:00': { unitStock: 4, unitBookingCount: 0 },
+      '21:00:00': { unitStock: 4, unitBookingCount: 0 },
+      '21:30:00': { unitStock: 4, unitBookingCount: 0 },
+    },
+  },
+
+  // 일간 요약 (캘린더 표시용)
+  dailySummary: {
+    '2026-12-13': { stock: 20, bookingCount: 5, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-14': { stock: 48, bookingCount: 25, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-15': { stock: 48, bookingCount: 48, hasBookableSlots: false, isSaleDay: true }, // 전 회차 매진
+    '2026-12-16': { stock: 48, bookingCount: 4, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-17': { stock: 48, bookingCount: 10, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-18': { stock: 48, bookingCount: 15, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-19': { stock: 48, bookingCount: 8, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-20': { stock: 48, bookingCount: 3, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-21': { stock: 48, bookingCount: 12, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-22': { stock: 48, bookingCount: 7, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-23': { stock: 48, bookingCount: 20, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-24': { stock: 48, bookingCount: 42, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-25': { stock: 0, bookingCount: 0, hasBookableSlots: false, isSaleDay: false }, // 휴무
+    '2026-12-26': { stock: 48, bookingCount: 2, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-27': { stock: 48, bookingCount: 6, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-28': { stock: 48, bookingCount: 1, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-29': { stock: 48, bookingCount: 0, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-30': { stock: 48, bookingCount: 3, hasBookableSlots: true, isSaleDay: true },
+    '2026-12-31': { stock: 48, bookingCount: 48, hasBookableSlots: false, isSaleDay: true }, // 매진
+  },
+
+  // 하위 호환
+  get slots() {
+    const date = CalendarState.selectedDate || '2026-12-14';
+    const daySlots = this.slotsByDate[date] || {};
+    const result = {};
+    for (const [time, data] of Object.entries(daySlots)) {
+      result[date + ' ' + time] = { ...data, isUnitSaleDay: true };
+    }
+    return result;
   },
 
   existingBookings: [],
@@ -235,11 +300,20 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
     return;
   }
 
+  const selDate = CalendarState.selectedDate;
+  const selTime = CalendarState.selectedSlotTime;
+  if (!selDate || !selTime) {
+    alert('날짜와 시간을 선택해주세요.');
+    return;
+  }
+
+  const selSlotKey = selDate + ' ' + selTime;
+
   // Step 1: schedule 조회 (일간)
-  MockServer.schedule('2026-12-12T00:00:00+09:00', '2027-03-12T23:59:59+09:00');
+  MockServer.schedule(selDate + 'T00:00:00+09:00', selDate + 'T23:59:59+09:00');
 
   // Step 2: hourlySchedule 조회 (시간별)
-  const hourlyResp = MockServer.hourlySchedule('2026-12-14T00:00:00+09:00', '2026-12-14T00:00:00+09:00');
+  const hourlyResp = MockServer.hourlySchedule(selDate + 'T00:00:00+09:00', selDate + 'T00:00:00+09:00');
 
   // Step 3: business 조회 (제한)
   MockServer.business();
@@ -249,10 +323,10 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
 
   // 슬롯 가용성 확인
   const slots = hourlyResp.data.schedule.bizItemSchedule.hourly;
-  const selectedSlot = slots.find(s => s.unitStartTime === '2026-12-14 18:00:00');
+  const selectedSlot = slots.find(s => s.unitStartTime === selSlotKey);
   if (selectedSlot) {
     const remaining = Math.max(selectedSlot.unitStock - selectedSlot.unitBookingCount, 0);
-    console.log(`%c[FE] 18:00 슬롯: ${remaining}석 남음 (${selectedSlot.unitStock} - ${selectedSlot.unitBookingCount})`, 'color: #FF8A00;');
+    console.log(`%c[FE] ${selTime.substring(0,5)} 슬롯: ${remaining}석 남음 (${selectedSlot.unitStock} - ${selectedSlot.unitBookingCount})`, 'color: #FF8A00;');
   }
 
   showModal('modalLoading');
@@ -267,7 +341,7 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
     businessId: MockServer.businessId,
     bizItemId: MockServer.bizItemId,
     businessTypeId: MockServer.businessTypeId,
-    selectedSlot: '2026-12-14 18:00:00',
+    selectedSlot: selSlotKey,
     partySize: 2,
     bookerName: name,
     bookerPhone: phone.replace(/-/g, ''),
@@ -490,3 +564,213 @@ function forceOpen() {
     }, 2500);
   }
 }
+
+// ===== 동적 캘린더 & 슬롯 렌더링 =====
+const CalendarState = {
+  year: 2026,
+  month: 12,  // 1-indexed
+  selectedDate: null,
+  selectedSlotTime: null,
+};
+
+function changeMonth(delta) {
+  CalendarState.month += delta;
+  if (CalendarState.month > 12) { CalendarState.month = 1; CalendarState.year++; }
+  if (CalendarState.month < 1) { CalendarState.month = 12; CalendarState.year--; }
+  CalendarState.selectedDate = null;
+  CalendarState.selectedSlotTime = null;
+  renderCalendar();
+  renderTimeSlots();
+}
+
+function renderCalendar() {
+  const y = CalendarState.year, m = CalendarState.month;
+  document.getElementById('calMonth').textContent = y + '년 ' + m + '월';
+
+  const firstDay = new Date(y, m - 1, 1).getDay();
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const today = new Date();
+  const todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+
+  // schedule API 호출 로그
+  const startDT = y + '-' + String(m).padStart(2, '0') + '-01T00:00:00+09:00';
+  const endDT = y + '-' + String(m).padStart(2, '0') + '-' + String(daysInMonth).padStart(2, '0') + 'T23:59:59+09:00';
+  console.log('%c[GraphQL] POST /graphql?opName=schedule', 'color: #1976D2; font-weight: bold;');
+  console.log(JSON.stringify({
+    operationName: 'schedule',
+    variables: { scheduleParams: {
+      businessId: MockServer.businessId, bizItemId: MockServer.bizItemId,
+      businessTypeId: MockServer.businessTypeId,
+      startDateTime: startDT, endDateTime: endDT,
+    }},
+  }, null, 2));
+
+  let html = '';
+  for (let i = 0; i < firstDay; i++) html += '<span class="empty"></span>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const dow = new Date(y, m - 1, d).getDay();
+    const summary = MockServer.dailySummary[dateStr];
+    const isPast = dateStr < todayStr;
+    const isToday = dateStr === todayStr;
+    const isSelected = dateStr === CalendarState.selectedDate;
+
+    let cls = 'day';
+    if (dow === 0) cls += ' sun';
+    if (dow === 6) cls += ' sat';
+
+    if (isPast) {
+      cls += ' past';
+    } else if (isSelected) {
+      cls += ' selected';
+    } else if (isToday) {
+      cls += ' today';
+    } else if (!summary || !summary.isSaleDay) {
+      cls += ' disabled';
+    } else if (!summary.hasBookableSlots) {
+      cls += ' soldout';
+    } else {
+      cls += ' available';
+    }
+
+    const clickable = !isPast && summary && summary.isSaleDay;
+    if (clickable) {
+      html += '<span class="' + cls + '" onclick="selectDate(\'' + dateStr + '\')">' + d;
+      if (summary && !summary.hasBookableSlots && summary.isSaleDay && !isSelected) {
+        html += '<span class="day-badge full-badge">매진</span>';
+      }
+      html += '</span>';
+    } else {
+      html += '<span class="' + cls + '">' + d + '</span>';
+    }
+  }
+
+  document.getElementById('calDays').innerHTML = html;
+
+  // API 힌트
+  const hint = document.getElementById('calApiHint');
+  if (hint) {
+    const availCount = Object.values(MockServer.dailySummary).filter(s =>
+      s.hasBookableSlots && s.isSaleDay
+    ).length;
+    const fullCount = Object.values(MockServer.dailySummary).filter(s =>
+      !s.hasBookableSlots && s.isSaleDay
+    ).length;
+    hint.innerHTML = '<code>opName=schedule</code> → ' +
+      '<span class="text-green">' + availCount + '일 예약 가능</span>, ' +
+      '<span class="text-red">' + fullCount + '일 매진</span>';
+  }
+}
+
+function selectDate(dateStr) {
+  CalendarState.selectedDate = dateStr;
+  CalendarState.selectedSlotTime = null;
+  renderCalendar();
+
+  // hourlySchedule API 호출
+  const startDT = dateStr + 'T00:00:00+09:00';
+  console.log('%c[GraphQL] POST /graphql?opName=hourlySchedule', 'color: #1976D2; font-weight: bold;');
+  console.log(JSON.stringify({
+    operationName: 'hourlySchedule',
+    variables: { scheduleParams: {
+      businessId: MockServer.businessId, bizItemId: MockServer.bizItemId,
+      businessTypeId: MockServer.businessTypeId,
+      startDateTime: startDT, endDateTime: startDT,
+    }},
+    query: 'query hourlySchedule($scheduleParams: ScheduleParams) { schedule(input: $scheduleParams) { bizItemSchedule { hourly { unitStartTime unitBookingCount unitStock isUnitSaleDay __typename } __typename } __typename } }',
+  }, null, 2));
+
+  const daySlots = MockServer.slotsByDate[dateStr];
+  if (daySlots) {
+    const hourly = Object.entries(daySlots).map(([time, s]) => ({
+      unitStartTime: dateStr + ' ' + time,
+      unitBookingCount: s.unitBookingCount,
+      unitStock: s.unitStock,
+      isUnitSaleDay: true,
+      __typename: 'HourlySlot',
+    }));
+    console.log('%c[GraphQL Response] hourlySchedule', 'color: #03C75A; font-weight: bold;');
+    console.log(JSON.stringify({ data: { schedule: { bizItemSchedule: { hourly, __typename: 'BizItemSchedule' }, __typename: 'Schedule' } } }, null, 2));
+
+    const totalSlots = hourly.length;
+    const fullSlots = hourly.filter(h => h.unitStock <= h.unitBookingCount).length;
+    const availSlots = totalSlots - fullSlots;
+    console.log('%c[FE] ' + dateStr + ': 총 ' + totalSlots + '회차, 매진 ' + fullSlots + ', 예약 가능 ' + availSlots, 'color: #FF8A00; font-weight: bold;');
+  } else {
+    console.log('%c[GraphQL Response] hourlySchedule → 슬롯 데이터 없음', 'color: #888;');
+  }
+
+  renderTimeSlots();
+}
+
+function renderTimeSlots() {
+  const container = document.getElementById('timeSlots');
+  const guide = document.getElementById('slotGuide');
+  const dateStr = CalendarState.selectedDate;
+
+  if (!dateStr) {
+    container.innerHTML = '';
+    guide.textContent = '날짜를 선택하면 시간이 표시됩니다';
+    guide.style.display = '';
+    return;
+  }
+
+  const daySlots = MockServer.slotsByDate[dateStr];
+  const summary = MockServer.dailySummary[dateStr];
+
+  if (!daySlots) {
+    container.innerHTML = '';
+    if (summary && !summary.isSaleDay) {
+      guide.textContent = '휴무일입니다';
+    } else {
+      guide.textContent = '해당 날짜에 예약 가능한 시간이 없습니다';
+    }
+    guide.style.display = '';
+    return;
+  }
+
+  guide.style.display = 'none';
+  let html = '';
+  const allFull = Object.values(daySlots).every(s => s.unitBookingCount >= s.unitStock);
+
+  for (const [time, slot] of Object.entries(daySlots)) {
+    const remaining = Math.max(slot.unitStock - slot.unitBookingCount, 0);
+    const isFull = remaining === 0;
+    const displayTime = time.substring(0, 5);
+    const isSelected = CalendarState.selectedSlotTime === time;
+
+    let cls = 'time-slot';
+    if (isFull) cls += ' soldout';
+    else if (isSelected) cls += ' selected';
+
+    html += '<button class="' + cls + '"' +
+      (isFull ? ' disabled' : ' onclick="selectSlot(\'' + time + '\')"') +
+      '><span class="slot-time">' + displayTime + '</span>' +
+      '<span class="slot-remain ' + (isFull ? 'slot-full' : (remaining <= 1 ? 'slot-few' : '')) + '">' +
+      (isFull ? '매진' : '잔여 ' + remaining + '석') +
+      '</span></button>';
+  }
+
+  if (allFull) {
+    html = '<div class="all-full-notice">전 회차 매진<br><span>다른 날짜를 선택해 주세요</span></div>' + html;
+  }
+
+  container.innerHTML = html;
+}
+
+function selectSlot(time) {
+  CalendarState.selectedSlotTime = time;
+  const dateStr = CalendarState.selectedDate;
+  const slot = MockServer.slotsByDate[dateStr][time];
+  const remaining = slot.unitStock - slot.unitBookingCount;
+
+  console.log('%c[FE] 슬롯 선택: ' + dateStr + ' ' + time, 'color: #03C75A; font-weight: bold;');
+  console.log('unitStock: ' + slot.unitStock + ', unitBookingCount: ' + slot.unitBookingCount + ' → 잔여 ' + remaining + '석');
+
+  renderTimeSlots();
+}
+
+// 초기 렌더링
+renderCalendar();
+selectDate('2026-12-14');

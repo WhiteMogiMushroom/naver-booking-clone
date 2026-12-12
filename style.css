@@ -91,6 +91,7 @@ input, textarea { font-family: inherit; }
   padding: 8px 0; font-size: 13px; font-weight: 500; border-radius: 50%;
   width: 36px; height: 36px; display: flex; align-items: center;
   justify-content: center; margin: 0 auto; cursor: pointer; color: #333;
+  position: relative;
 }
 .cal-days .day.past { color: #ccc; cursor: default; }
 .cal-days .day.today { color: #03C75A; font-weight: 700; }
@@ -102,13 +103,54 @@ input, textarea { font-family: inherit; }
 .cal-days .day.selected.sun, .cal-days .day.selected.sat { color: #fff; }
 
 /* ===== Time Slots ===== */
-.time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.time-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .time-slot {
-  padding: 9px 0; font-size: 13px; font-weight: 500; color: #333;
+  padding: 10px 4px; font-size: 13px; font-weight: 500; color: #333;
   border: 1px solid #e5e5e5; border-radius: 8px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
 }
 .time-slot.selected { background: #03C75A; color: #fff; border-color: #03C75A; font-weight: 700; }
 .time-slot.disabled { color: #ccc; border-color: #f0f0f0; background: #fafafa; cursor: default; }
+.time-slot.soldout {
+  color: #bbb; border-color: #f0f0f0; background: #fafafa; cursor: default;
+  text-decoration: line-through; text-decoration-color: #ddd;
+}
+.slot-time { font-size: 14px; font-weight: 600; }
+.slot-remain { font-size: 10px; font-weight: 400; opacity: .8; }
+.slot-full { color: #FF4D4D; text-decoration: none; font-weight: 600; }
+.slot-few { color: #FF8A00; font-weight: 600; }
+.time-slot.selected .slot-remain { opacity: 1; }
+.time-slot.selected .slot-few { color: #fff; }
+
+.slot-guide { font-size: 13px; color: #999; text-align: center; padding: 24px 0; }
+.slot-legend {
+  display: flex; gap: 16px; justify-content: center; margin-top: 12px; font-size: 11px; color: #888;
+}
+.legend-item { display: flex; align-items: center; gap: 4px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.available-dot { background: #03C75A; }
+.full-dot { background: #FF4D4D; }
+.selected-dot { background: #03C75A; border: 2px solid #fff; box-shadow: 0 0 0 1px #03C75A; }
+
+.all-full-notice {
+  grid-column: 1 / -1; text-align: center; padding: 16px;
+  background: #fff5f5; border-radius: 10px; color: #FF4D4D;
+  font-size: 15px; font-weight: 700; margin-bottom: 8px;
+}
+.all-full-notice span { font-size: 12px; font-weight: 400; color: #999; }
+
+/* 캘린더 매진 표시 */
+.day.soldout { color: #ccc; position: relative; }
+.day-badge {
+  position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+  font-size: 8px; padding: 0 3px; border-radius: 3px; white-space: nowrap;
+}
+.full-badge { background: #FF4D4D; color: #fff; }
+
+.cal-api-hint {
+  font-size: 11px; color: #888; text-align: center; padding: 6px 0 0;
+}
+.cal-api-hint code { font-size: 10px; color: #1976D2; }
 
 /* ===== Guest ===== */
 .guest-row {

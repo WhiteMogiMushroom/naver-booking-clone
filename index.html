@@ -324,41 +324,27 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
         <h3 class="section-label">날짜 선택</h3>
         <div class="calendar">
           <div class="cal-header">
-            <button class="cal-nav"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
-            <span class="cal-month">2026년 12월</span>
-            <button class="cal-nav"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+            <button class="cal-nav" onclick="changeMonth(-1)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+            <span class="cal-month" id="calMonth">2026년 12월</span>
+            <button class="cal-nav" onclick="changeMonth(1)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
           </div>
           <div class="cal-weekdays">
             <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
           </div>
-          <div class="cal-days">
-            <span class="empty"></span><span class="empty"></span>
-            <span class="day past">1</span><span class="day past">2</span><span class="day past">3</span><span class="day past">4</span><span class="day past sat">5</span>
-            <span class="day past sun">6</span><span class="day past">7</span><span class="day past">8</span><span class="day past">9</span><span class="day past">10</span><span class="day past">11</span><span class="day today sat">12</span>
-            <span class="day available sun">13</span><span class="day selected">14</span><span class="day available">15</span><span class="day available">16</span><span class="day available">17</span><span class="day available">18</span><span class="day available sat">19</span>
-            <span class="day available sun">20</span><span class="day available">21</span><span class="day available">22</span><span class="day available">23</span><span class="day available">24</span><span class="day disabled">25</span><span class="day available sat">26</span>
-            <span class="day available sun">27</span><span class="day available">28</span><span class="day available">29</span><span class="day available">30</span><span class="day available">31</span>
-            <span class="empty"></span><span class="empty"></span>
-          </div>
+          <div class="cal-days" id="calDays"></div>
         </div>
+        <div class="cal-api-hint" id="calApiHint"></div>
       </section>
       <div class="divider"></div>
 
       <section class="section-block">
         <h3 class="section-label">시간 선택</h3>
-        <div class="time-slots">
-          <button class="time-slot">11:30</button>
-          <button class="time-slot">12:00</button>
-          <button class="time-slot">12:30</button>
-          <button class="time-slot disabled">13:00</button>
-          <button class="time-slot selected">18:00</button>
-          <button class="time-slot">18:30</button>
-          <button class="time-slot">19:00</button>
-          <button class="time-slot">19:30</button>
-          <button class="time-slot">20:00</button>
-          <button class="time-slot">20:30</button>
-          <button class="time-slot disabled">21:00</button>
-          <button class="time-slot disabled">21:30</button>
+        <p class="slot-guide" id="slotGuide">날짜를 선택하면 시간이 표시됩니다</p>
+        <div class="time-slots" id="timeSlots"></div>
+        <div class="slot-legend">
+          <span class="legend-item"><span class="legend-dot available-dot"></span>예약 가능</span>
+          <span class="legend-item"><span class="legend-dot full-dot"></span>매진</span>
+          <span class="legend-item"><span class="legend-dot selected-dot"></span>선택됨</span>
         </div>
       </section>
       <div class="divider"></div>
