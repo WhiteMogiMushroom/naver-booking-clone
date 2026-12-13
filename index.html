@@ -27,6 +27,13 @@
     <!-- ============================================================ -->
     <div class="tab-content active" id="tab-form">
 
+      <!-- 로그인 상태 바 -->
+      <div class="login-status-bar" id="loginStatusBar">
+        <span class="login-status-icon">👤</span>
+        <span class="login-status-text" id="loginStatusText">로그인 상태: 확인 중...</span>
+        <button class="login-toggle-btn" id="loginToggleBtn" onclick="doLogout()">로그아웃</button>
+      </div>
+
       <!-- 페이지 상태 시뮬레이션 바 -->
       <div class="closed-sim-bar">
         <span class="closed-sim-label">페이지 상태 시뮬레이션</span>
@@ -282,7 +289,7 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
             <div class="login-form-mock">
               <input type="text" class="login-input" placeholder="아이디" disabled>
               <input type="password" class="login-input" placeholder="비밀번호" disabled>
-              <button class="login-btn-mock">로그인</button>
+              <button class="login-btn-mock" onclick="doLogin()">로그인</button>
             </div>
             <div class="closed-detect-box">
               <strong>리다이렉트 흐름</strong>

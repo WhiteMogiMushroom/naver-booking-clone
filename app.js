@@ -771,6 +771,78 @@ function selectSlot(time) {
   renderTimeSlots();
 }
 
+// ===== 로그인 상태 관리 =====
+const AuthState = {
+  get isLoggedIn() {
+    return localStorage.getItem('naver_booking_login') === 'true';
+  },
+  login() {
+    localStorage.setItem('naver_booking_login', 'true');
+    console.log('%c[로그인 완료]', 'color: #03C75A; font-weight: bold;');
+    console.log('nid.naver.com → 인증 성공 → 예약 페이지로 302 리다이렉트');
+    console.log('Set-Cookie: NID_AUT=...; NID_SES=...; NID_JKL=...');
+    console.log('');
+  },
+  logout() {
+    localStorage.removeItem('naver_booking_login');
+    console.log('%c[로그아웃]', 'color: #FF4D4D; font-weight: bold;');
+    console.log('세션 쿠키 삭제: NID_AUT, NID_SES, NID_JKL');
+  },
+};
+
+function updateLoginUI() {
+  const textEl = document.getElementById('loginStatusText');
+  const btnEl = document.getElementById('loginToggleBtn');
+  if (!textEl || !btnEl) return;
+
+  if (AuthState.isLoggedIn) {
+    textEl.textContent = '로그인됨 (NID_AUT ✓)';
+    textEl.style.color = '#03C75A';
+    btnEl.textContent = '로그아웃';
+    btnEl.onclick = doLogout;
+  } else {
+    textEl.textContent = '비로그인 (NID_AUT ✗)';
+    textEl.style.color = '#FF4D4D';
+    btnEl.textContent = '로그인';
+    btnEl.onclick = doLogin;
+  }
+}
+
+function checkLoginAndInit() {
+  updateLoginUI();
+  if (!AuthState.isLoggedIn) {
+    console.log('%c[페이지 접근] 비로그인 상태 감지', 'color: #FF8A00; font-weight: bold;');
+    console.log('요청: /booking/12/bizes/1595334/items/8255196');
+    console.log('→ HTTP 302 → nid.naver.com/nidlogin.login?url=...');
+    console.log('감지: document.cookie에 NID_AUT 없음');
+    simulatePage('login');
+    return;
+  }
+  console.log('%c[페이지 접근] 로그인 상태 확인 완료', 'color: #03C75A; font-weight: bold;');
+  console.log('NID_AUT=***; NID_SES=***; → 인증 유효');
+  simulatePage('open');
+}
+
+function doLogin() {
+  AuthState.login();
+  updateLoginUI();
+  const loginOverlay = document.getElementById('closedLogin');
+  if (loginOverlay) {
+    loginOverlay.classList.add('preopen-opening');
+    setTimeout(() => {
+      loginOverlay.classList.remove('show', 'preopen-opening');
+      simulatePage('open');
+    }, 800);
+  }
+}
+
+function doLogout() {
+  AuthState.logout();
+  updateLoginUI();
+  simulatePage('login');
+}
+
 // 초기 렌더링
 renderCalendar();
 selectDate('2026-12-14');
+checkLoginAndInit();
