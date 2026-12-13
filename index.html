@@ -415,13 +415,7 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
       </section>
       <div class="divider"></div>
 
-      <section class="section-block">
-        <h3 class="section-label">약관 동의</h3>
-        <label class="agree-item"><input type="checkbox" class="chk" id="agreeAll"><span class="checkmark"></span><span class="agree-text"><strong>전체 동의</strong></span></label>
-        <div class="agree-divider-line"></div>
-        <label class="agree-item"><input type="checkbox" class="chk" checked><span class="checkmark"></span><span class="agree-text">개인정보 수집 및 이용 동의 <span class="required">(필수)</span></span></label>
-        <label class="agree-item"><input type="checkbox" class="chk" checked><span class="checkmark"></span><span class="agree-text">개인정보 제3자 제공 동의 <span class="required">(필수)</span></span></label>
-      </section>
+      <div class="divider" style="margin-bottom:16px;"></div>
 
       </div><!-- /innerReserve -->
 
@@ -481,7 +475,45 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
       </div>
 
       <div class="bottom-bar">
-        <button class="btn-reserve" id="btnReserve">동의하고 예약하기</button>
+        <button class="btn-reserve" id="btnReserve">다음</button>
+      </div>
+
+      <!-- ===== 확인 페이지 (다음 클릭 시 표시) ===== -->
+      <div class="confirm-page-overlay" id="confirmPage">
+        <div class="confirm-page-content">
+          <div class="naver-page-header">
+            <button class="page-back-btn" onclick="hideConfirmation()">‹</button>
+            <span>예약 확인</span>
+          </div>
+
+          <div class="confirm-booking-card">
+            <div class="confirm-shop-row">
+              <div class="confirm-shop-thumb">🎫</div>
+              <div>
+                <div class="confirm-shop-name">치이카와샵 용산점</div>
+                <div class="confirm-shop-cate">팝업스토어 · 예매</div>
+              </div>
+            </div>
+            <div class="confirm-divider"></div>
+            <div class="confirm-info-row"><span>날짜</span><strong id="confirmDateText">-</strong></div>
+            <div class="confirm-info-row"><span>시간</span><strong id="confirmTimeText">-</strong></div>
+            <div class="confirm-info-row"><span>수량</span><strong>입장권 1매</strong></div>
+            <div class="confirm-info-row"><span>예약자</span><strong id="confirmNameText">-</strong></div>
+            <div class="confirm-info-row"><span>연락처</span><strong id="confirmPhoneText">-</strong></div>
+          </div>
+
+          <div class="confirm-agree-section">
+            <label class="agree-item"><input type="checkbox" class="chk" id="confirmAgreeAll"><span class="checkmark"></span><span class="agree-text"><strong>전체 동의</strong></span></label>
+            <div class="agree-divider-line"></div>
+            <label class="agree-item"><input type="checkbox" class="chk confirm-sub-chk"><span class="checkmark"></span><span class="agree-text">개인정보 수집 및 이용 동의 <span class="required">(필수)</span></span></label>
+            <label class="agree-item"><input type="checkbox" class="chk confirm-sub-chk"><span class="checkmark"></span><span class="agree-text">개인정보 제3자 제공 동의 <span class="required">(필수)</span></span></label>
+            <label class="agree-item"><input type="checkbox" class="chk confirm-sub-chk"><span class="checkmark"></span><span class="agree-text">예약 취소/환불 규정 동의 <span class="required">(필수)</span></span></label>
+          </div>
+
+          <div class="confirm-bottom-bar">
+            <button class="btn-confirm-submit" id="btnConfirmSubmit" onclick="confirmAndSubmit()">동의하고 예약하기</button>
+          </div>
+        </div>
       </div>
 
       <div class="modal-overlay" id="modalLoading">

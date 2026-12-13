@@ -84,10 +84,25 @@ const MockServer = {
     '2026-12-31': { stock: 48, bookingCount: 48, hasBookableSlots: false, isSaleDay: true }, // 매진
   },
 
+  getSlots(dateStr) {
+    if (this.slotsByDate[dateStr]) return this.slotsByDate[dateStr];
+    const summary = this.dailySummary[dateStr];
+    if (!summary || !summary.isSaleDay) return null;
+    const times = ['11:30:00','12:00:00','12:30:00','13:00:00','18:00:00','18:30:00','19:00:00','19:30:00','20:00:00','20:30:00','21:00:00','21:30:00'];
+    const slots = {};
+    const perSlot = Math.floor(summary.bookingCount / times.length);
+    const rem = summary.bookingCount % times.length;
+    times.forEach((t, i) => {
+      slots[t] = { unitStock: 4, unitBookingCount: Math.min(perSlot + (i < rem ? 1 : 0), 4) };
+    });
+    this.slotsByDate[dateStr] = slots;
+    return slots;
+  },
+
   // 하위 호환
   get slots() {
     const date = CalendarState.selectedDate || '2026-12-14';
-    const daySlots = this.slotsByDate[date] || {};
+    const daySlots = this.getSlots(date) || {};
     const result = {};
     for (const [time, data] of Object.entries(daySlots)) {
       result[date + ' ' + time] = { ...data, isUnitSaleDay: true };
@@ -290,8 +305,8 @@ const ERROR_MAP = {
   },
 };
 
-// ===== 예약 버튼 핸들러 =====
-document.getElementById('btnReserve').addEventListener('click', async () => {
+// ===== "다음" 버튼 → 확인 페이지 표시 =====
+document.getElementById('btnReserve').addEventListener('click', () => {
   const name = document.getElementById('bookerName').value.trim();
   const phone = document.getElementById('bookerPhone').value.trim();
 
@@ -307,36 +322,81 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
     return;
   }
 
+  showConfirmation(selDate, selTime, name, phone);
+});
+
+// ===== 확인 페이지 표시 =====
+function showConfirmation(date, time, name, phone) {
+  const d = new Date(date);
+  const dow = ['일','월','화','수','목','금','토'][d.getDay()];
+  const dateText = date.replace(/-/g, '.') + ' (' + dow + ')';
+  const timeText = time.substring(0, 5);
+
+  document.getElementById('confirmDateText').textContent = dateText;
+  document.getElementById('confirmTimeText').textContent = timeText;
+  document.getElementById('confirmNameText').textContent = name;
+  document.getElementById('confirmPhoneText').textContent = name === '홍길동' ? '010-****-5678' : phone;
+
+  // 체크박스 초기화
+  document.getElementById('confirmAgreeAll').checked = false;
+  document.querySelectorAll('.confirm-sub-chk').forEach(cb => cb.checked = false);
+
+  document.getElementById('confirmPage').classList.add('show');
+  window.scrollTo(0, 0);
+
+  console.log('%c[FE] 확인 페이지 표시', 'color: #1976D2; font-weight: bold;');
+  console.log('선택: ' + date + ' ' + time);
+}
+
+function hideConfirmation() {
+  document.getElementById('confirmPage').classList.remove('show');
+}
+
+// ===== 확인 페이지: 전체 동의 체크박스 =====
+document.addEventListener('DOMContentLoaded', () => {
+  const agreeAll = document.getElementById('confirmAgreeAll');
+  if (agreeAll) {
+    agreeAll.addEventListener('change', () => {
+      document.querySelectorAll('.confirm-sub-chk').forEach(cb => {
+        cb.checked = agreeAll.checked;
+      });
+    });
+  }
+});
+
+// ===== 확인 페이지: 동의하고 예약하기 =====
+async function confirmAndSubmit() {
+  const subChecks = document.querySelectorAll('.confirm-sub-chk');
+  const allChecked = [...subChecks].every(cb => cb.checked);
+  if (!allChecked) {
+    alert('모든 약관에 동의해주세요.');
+    return;
+  }
+
+  const selDate = CalendarState.selectedDate;
+  const selTime = CalendarState.selectedSlotTime;
   const selSlotKey = selDate + ' ' + selTime;
+  const name = document.getElementById('bookerName').value.trim();
+  const phone = document.getElementById('bookerPhone').value.trim();
 
-  // Step 1: schedule 조회 (일간)
+  // GraphQL API 호출 시뮬레이션
   MockServer.schedule(selDate + 'T00:00:00+09:00', selDate + 'T23:59:59+09:00');
-
-  // Step 2: hourlySchedule 조회 (시간별)
   const hourlyResp = MockServer.hourlySchedule(selDate + 'T00:00:00+09:00', selDate + 'T00:00:00+09:00');
-
-  // Step 3: business 조회 (제한)
   MockServer.business();
-
-  // Step 4: bizItems 조회 (1인당 제한)
   MockServer.bizItems();
 
-  // 슬롯 가용성 확인
   const slots = hourlyResp.data.schedule.bizItemSchedule.hourly;
   const selectedSlot = slots.find(s => s.unitStartTime === selSlotKey);
   if (selectedSlot) {
     const remaining = Math.max(selectedSlot.unitStock - selectedSlot.unitBookingCount, 0);
-    console.log(`%c[FE] ${selTime.substring(0,5)} 슬롯: ${remaining}석 남음 (${selectedSlot.unitStock} - ${selectedSlot.unitBookingCount})`, 'color: #FF8A00;');
+    console.log('%c[FE] ' + selTime.substring(0,5) + ' 슬롯: ' + remaining + '석 남음', 'color: #FF8A00;');
   }
 
+  hideConfirmation();
   showModal('modalLoading');
   updateLoadingText('예약 정보를 확인하고 있습니다...');
+  setTimeout(() => updateLoadingText('예약을 처리하고 있습니다...'), 800);
 
-  setTimeout(() => {
-    updateLoadingText('예약을 처리하고 있습니다...');
-  }, 800);
-
-  // Step 5: 예약 제출 (웹 폼 기반)
   const submitData = {
     businessId: MockServer.businessId,
     bizItemId: MockServer.bizItemId,
@@ -353,7 +413,6 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
 
   try {
     const response = await MockServer.submitBooking(submitData);
-
     closeModal('modalLoading');
     const booking = response.booking;
 
@@ -361,13 +420,11 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
     console.log(JSON.stringify(response, null, 2));
 
     document.getElementById('resultBookingId').textContent = booking.bookingId;
-    document.getElementById('resultDateTime').textContent = `${CalendarState.selectedDate} ${CalendarState.selectedSlotTime || ''}`;
+    document.getElementById('resultDateTime').textContent = selDate + ' ' + (selTime || '');
     document.getElementById('resultName').textContent = booking.bookerName;
     showModal('modalSuccess');
-
   } catch (errorResponse) {
     closeModal('modalLoading');
-
     const code = errorResponse.error || (errorResponse.errors && errorResponse.errors[0].message) || 'UNKNOWN';
     const errorInfo = ERROR_MAP[code] || ERROR_MAP.BookingAPITooManyRequests;
 
@@ -380,7 +437,7 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
     console.log('%c[실패] 에러 응답', 'color: #FF4D4D; font-weight: bold;');
     console.log(JSON.stringify(errorResponse, null, 2));
   }
-});
+}
 
 // ===== 모달 헬퍼 =====
 function showModal(id) {
@@ -723,7 +780,7 @@ function selectDate(dateStr) {
     query: 'query hourlySchedule($scheduleParams: ScheduleParams) { schedule(input: $scheduleParams) { bizItemSchedule { hourly { unitStartTime unitBookingCount unitStock isUnitSaleDay __typename } __typename } __typename } }',
   }, null, 2));
 
-  const daySlots = MockServer.slotsByDate[dateStr];
+  const daySlots = MockServer.getSlots(dateStr);
   if (daySlots) {
     const hourly = Object.entries(daySlots).map(([time, s]) => ({
       unitStartTime: dateStr + ' ' + time,
@@ -758,7 +815,7 @@ function renderTimeSlots() {
     return;
   }
 
-  const daySlots = MockServer.slotsByDate[dateStr];
+  const daySlots = MockServer.getSlots(dateStr);
   const summary = MockServer.dailySummary[dateStr];
 
   if (!daySlots) {
@@ -781,11 +838,12 @@ function renderTimeSlots() {
     const displayTime = time.substring(0, 5);
     const isSelected = CalendarState.selectedSlotTime === time;
 
-    let cls = 'time-slot';
-    if (isFull) cls += ' soldout';
+    let cls = 'time-slot GridSlotPicker__btn_time';
+    if (isFull) cls += ' soldout GridSlotPicker__unselectable__B8Yxk';
     else if (isSelected) cls += ' selected';
 
     html += '<button class="' + cls + '"' +
+      ' aria-pressed="' + (isSelected ? 'true' : 'false') + '"' +
       (isFull ? ' disabled' : ' onclick="selectSlot(\'' + time + '\')"') +
       '><span class="slot-time">' + displayTime + '</span>' +
       '<span class="slot-remain ' + (isFull ? 'slot-full' : (remaining <= 1 ? 'slot-few' : '')) + '">' +
@@ -980,7 +1038,29 @@ function switchInnerTab(tabName) {
   if (bottomBar) bottomBar.style.display = tabName === 'reserve' ? '' : 'none';
 }
 
+// ===== URL 날짜 파라미터 파싱 (Priority 1: startDateTime) =====
+function parseStartDateTime() {
+  const params = new URLSearchParams(window.location.search);
+  const startDT = params.get('startDateTime');
+  if (!startDT) return null;
+  const match = startDT.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
+  console.log('%c[URL] startDateTime 파라미터 감지: ' + startDT, 'color: #9C27B0; font-weight: bold;');
+  return { year: parseInt(match[1]), month: parseInt(match[2]), day: parseInt(match[3]), dateStr: match[0], raw: startDT };
+}
+
 // 초기 렌더링
+const urlDate = parseStartDateTime();
+if (urlDate) {
+  CalendarState.year = urlDate.year;
+  CalendarState.month = urlDate.month;
+  console.log('%c[URL] 캘린더 자동 이동: ' + urlDate.year + '.' + String(urlDate.month).padStart(2, '0'), 'color: #9C27B0;');
+}
 renderCalendar();
-selectDate('2026-12-14');
+if (urlDate) {
+  selectDate(urlDate.dateStr);
+  console.log('%c[URL] 날짜 자동 선택: ' + urlDate.dateStr + ' → 시간 슬롯 즉시 표시', 'color: #03C75A; font-weight: bold;');
+} else {
+  selectDate('2026-12-14');
+}
 checkLoginAndInit();
