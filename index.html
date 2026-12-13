@@ -6,7 +6,7 @@
   <title>네이버 예약 - 메시지 플로우 분석</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261214">
+  <link rel="stylesheet" href="style.css?v=20261214b">
 </head>
 <body>
   <div class="app-wrap">
@@ -43,6 +43,7 @@
           <button class="closed-sim-btn" id="btnPageClosed" onclick="simulatePage('closed')">운영 종료</button>
           <button class="closed-sim-btn" id="btnPageBlocked" onclick="simulatePage('blocked')">API≠페이지</button>
           <button class="closed-sim-btn" id="btnPageLogin" onclick="simulatePage('login')">로그인 필요</button>
+          <button class="closed-sim-btn" id="btnPageQueue" onclick="simulatePage('queue')">대기열</button>
         </div>
       </div>
 
@@ -303,6 +304,37 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
         </div>
       </div>
 
+      <!-- ===== 대기열 페이지 ===== -->
+      <div class="closed-page-overlay" id="closedQueue">
+        <div class="closed-page-content">
+          <!-- 1단계: 대기열 진입 -->
+          <div class="queue-phase" id="queueEntry">
+            <div class="queue-illust">🏠</div>
+            <div class="queue-shop-name">치이카와샵 용산점</div>
+            <h2 class="queue-title">예약하기를 눌러<br>대기순번을 발급받으세요.</h2>
+            <p class="queue-notice-green">동시 접속자가 많아 차례대로 입장합니다.</p>
+            <p class="queue-notice-gray">입장 후 원활한 예약을 위해<br>제한 시간(20분)내 예약을 완료해 주세요.</p>
+            <button class="queue-enter-btn" id="btnQueueEnter" onclick="enterQueue()">예약하기</button>
+          </div>
+          <!-- 2단계: 대기 중 -->
+          <div class="queue-phase" id="queueWaiting" style="display:none;">
+            <p class="queue-access-time">최근 접속 시간 <span id="queueAccessTime">-</span></p>
+            <div class="queue-illust">🏠</div>
+            <div class="queue-shop-name">치이카와샵 용산점</div>
+            <p class="queue-label">나의 대기순서</p>
+            <div class="queue-number" id="queueNumber">-</div>
+            <p class="queue-status">차례대로 입장 중입니다. 잠시만 기다려주세요.</p>
+            <div class="queue-spinner"></div>
+            <ul class="queue-warnings">
+              <li>순번 입장 후 20분 내에 예약을 완료해 주세요.</li>
+              <li>대기 중에 매진되면 예약이 종료될 수 있습니다.</li>
+              <li>여러 개의 창으로 과도한 접근 시 차단될 수 있습니다.</li>
+              <li>브라우저 확장 프로그램 사용 시 페이지 접속이 원활하지 않을 수 있습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <!-- URL 바 (실제 사이트 URL 구조 시뮬레이션) -->
       <div class="url-bar" id="urlBar">
         <span class="url-lock">🔒</span>
@@ -500,6 +532,17 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
             <div class="confirm-info-row"><span>수량</span><strong>입장권 1매</strong></div>
             <div class="confirm-info-row"><span>예약자</span><strong id="confirmNameText">-</strong></div>
             <div class="confirm-info-row"><span>연락처</span><strong id="confirmPhoneText">-</strong></div>
+          </div>
+
+          <div class="confirm-extra-section">
+            <h3 class="confirm-extra-title">추가 정보</h3>
+            <p class="confirm-extra-desc">본인 명의의 네이버 아이디로 예약 부탁드리며, 유효한 신분증을 준비해주시기 바랍니다. <span class="required">필수</span></p>
+            <select class="confirm-dropdown" id="confirmDropdown">
+              <option value="">해당하는 항목을 선택해주세요.</option>
+              <option value="alone">혼자 방문</option>
+              <option value="with2">2인 방문</option>
+              <option value="with3">3인 이상 방문</option>
+            </select>
           </div>
 
           <div class="confirm-agree-section">
@@ -1787,6 +1830,6 @@ _CLOSED_TEXT_PATTERNS = [
 
   </div>
 
-  <script src="app.js?v=20261214"></script>
+  <script src="app.js?v=20261214b"></script>
 </body>
 </html>

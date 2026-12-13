@@ -337,9 +337,11 @@ function showConfirmation(date, time, name, phone) {
   document.getElementById('confirmNameText').textContent = name;
   document.getElementById('confirmPhoneText').textContent = name === '홍길동' ? '010-****-5678' : phone;
 
-  // 체크박스 초기화
+  // 폼 초기화
   document.getElementById('confirmAgreeAll').checked = false;
   document.querySelectorAll('.confirm-sub-chk').forEach(cb => cb.checked = false);
+  const dd = document.getElementById('confirmDropdown');
+  if (dd) dd.selectedIndex = 0;
 
   document.getElementById('confirmPage').classList.add('show');
   window.scrollTo(0, 0);
@@ -366,6 +368,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ===== 확인 페이지: 동의하고 예약하기 =====
 async function confirmAndSubmit() {
+  const dropdown = document.getElementById('confirmDropdown');
+  if (dropdown && !dropdown.value) {
+    alert('추가 정보를 선택해주세요.');
+    return;
+  }
+
   const subChecks = document.querySelectorAll('.confirm-sub-chk');
   const allChecked = [...subChecks].every(cb => cb.checked);
   if (!allChecked) {
@@ -454,6 +462,39 @@ function updateLoadingText(text) {
 
 // ===== 닫힌 페이지 시뮬레이션 =====
 let preopenTimer = null;
+let queueTimer = null;
+
+function enterQueue() {
+  document.getElementById('queueEntry').style.display = 'none';
+  document.getElementById('queueWaiting').style.display = '';
+
+  const now = new Date();
+  const timeStr = now.getFullYear().toString().slice(2) + '.' +
+    String(now.getMonth() + 1).padStart(2, '0') + '.' +
+    String(now.getDate()).padStart(2, '0') + ' ' +
+    String(now.getHours()).padStart(2, '0') + ':' +
+    String(now.getMinutes()).padStart(2, '0') + ':' +
+    String(now.getSeconds()).padStart(2, '0');
+  document.getElementById('queueAccessTime').textContent = timeStr;
+
+  let queueNum = Math.floor(Math.random() * 3000) + 500;
+  document.getElementById('queueNumber').textContent = queueNum;
+
+  console.log('%c[대기열] 대기순번 발급: ' + queueNum, 'color: #FF8A00; font-weight: bold;');
+
+  queueTimer = setInterval(() => {
+    const decrease = Math.floor(Math.random() * 80) + 20;
+    queueNum = Math.max(0, queueNum - decrease);
+    document.getElementById('queueNumber').textContent = queueNum;
+
+    if (queueNum === 0) {
+      clearInterval(queueTimer);
+      queueTimer = null;
+      console.log('%c[대기열] 입장 완료! → 예약 페이지 전환', 'color: #03C75A; font-weight: bold;');
+      simulatePage('open');
+    }
+  }, 1000);
+}
 
 function simulatePage(state) {
   document.querySelectorAll('.closed-sim-btn').forEach(b => b.classList.remove('active'));
@@ -461,12 +502,15 @@ function simulatePage(state) {
 
   if (preopenTimer) { clearInterval(preopenTimer); preopenTimer = null; }
 
+  if (queueTimer) { clearInterval(queueTimer); queueTimer = null; }
+
   const map = {
     open:    { btn: 'btnPageOpen',    overlay: null },
     preopen: { btn: 'btnPagePreopen', overlay: 'closedPreopen' },
     closed:  { btn: 'btnPageClosed',  overlay: 'closedInvalidBusiness' },
     blocked: { btn: 'btnPageBlocked', overlay: 'closedBlocked' },
     login:   { btn: 'btnPageLogin',   overlay: 'closedLogin' },
+    queue:   { btn: 'btnPageQueue',   overlay: 'closedQueue' },
   };
 
   const cfg = map[state];
@@ -483,6 +527,7 @@ function simulatePage(state) {
       closed: 'm.booking.naver.com/error/ticket?type=InvalidBusiness&url=/booking/12/bizes/1595334',
       blocked: 'm.booking.naver.com/error/ticket?type=InvalidBusiness&url=/booking/12/bizes/1595334',
       login: 'nid.naver.com/nidlogin.login?url=m.booking.naver.com/booking/12/bizes/1595334/items/8255196',
+      queue: 'm.booking.naver.com/booking/12/bizes/1595334/items/8255196 (대기열)',
     };
     urlText.textContent = urlMap[state] || urlMap.open;
   }
@@ -539,6 +584,13 @@ function simulatePage(state) {
       console.log('요청: /booking/12/bizes/472710/items/7804183');
       console.log('→ HTTP 302 → nid.naver.com/nidlogin.login?url=...');
       console.log('감지: URL hostname === "nid.naver.com"');
+
+    } else if (state === 'queue') {
+      document.getElementById('queueEntry').style.display = '';
+      document.getElementById('queueWaiting').style.display = 'none';
+      console.log('%c[대기열] 동시 접속자 과다 → 대기열 페이지 표시', 'color: #FF8A00; font-weight: bold;');
+      console.log('감지: "대기순번을 발급" 또는 "나의 대기순서" 텍스트');
+      console.log('⚠️ 대기열 진입 후 페이지 새로고침/클릭 금지 (순번 유실 위험)');
     }
   } else {
     console.log('%c[페이지 상태] 정상 (열림)', 'color: #03C75A; font-weight: bold;');

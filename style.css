@@ -1164,6 +1164,58 @@ input, textarea { font-family: inherit; }
 }
 .btn-confirm-submit:hover { background: #02b351; }
 
+/* 추가 정보 (드롭다운) */
+.confirm-extra-section { padding: 16px; border-bottom: 8px solid #f5f6f8; }
+.confirm-extra-title { font-size: 16px; font-weight: 700; color: #191919; margin-bottom: 12px; }
+.confirm-extra-desc { font-size: 13px; color: #555; line-height: 1.5; margin-bottom: 12px; }
+.confirm-dropdown {
+  width: 100%; padding: 12px 14px; font-size: 14px; font-family: inherit;
+  border: 1px solid #ddd; border-radius: 8px; background: #fff;
+  color: #888; appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+  cursor: pointer;
+}
+.confirm-dropdown:focus { border-color: #03C75A; outline: none; color: #191919; }
+.confirm-dropdown option { color: #191919; }
+
+/* ============================================================
+   대기열 (Queue) 페이지
+   ============================================================ */
+.queue-phase { text-align: center; padding: 40px 24px; }
+.queue-illust { font-size: 60px; margin-bottom: 8px; }
+.queue-shop-name { font-size: 14px; color: #555; margin-bottom: 24px; }
+.queue-title { font-size: 22px; font-weight: 700; color: #191919; line-height: 1.4; margin-bottom: 16px; }
+.queue-notice-green { color: #03C75A; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.queue-notice-gray { color: #888; font-size: 13px; line-height: 1.5; margin-bottom: 32px; }
+.queue-enter-btn {
+  display: block; width: 100%; max-width: 400px; margin: 0 auto;
+  background: #03C75A; color: #fff; font-size: 16px; font-weight: 700;
+  padding: 16px 0; border-radius: 10px; border: none; cursor: pointer;
+  font-family: inherit;
+}
+.queue-enter-btn:hover { background: #02b351; }
+.queue-access-time { font-size: 12px; color: #aaa; margin-bottom: 16px; }
+.queue-label { font-size: 14px; color: #888; margin-bottom: 4px; }
+.queue-number { font-size: 56px; font-weight: 700; color: #03C75A; margin-bottom: 8px; }
+.queue-status { font-size: 14px; color: #555; margin-bottom: 20px; }
+.queue-spinner {
+  width: 24px; height: 24px; margin: 0 auto 24px;
+  border: 3px solid #e0e0e0; border-top-color: #03C75A;
+  border-radius: 50%; animation: spin 1s linear infinite;
+}
+.queue-warnings {
+  text-align: left; padding: 16px 20px; background: #f9f9f9;
+  border-radius: 10px; list-style: none; margin: 0;
+}
+.queue-warnings li {
+  font-size: 12px; color: #888; line-height: 1.6;
+  padding-left: 16px; position: relative;
+}
+.queue-warnings li::before {
+  content: '⚠'; position: absolute; left: 0; font-size: 11px;
+}
+
 /* ============================================================
    React 호환 CSS 클래스 (매크로 테스트용)
    ============================================================ */
