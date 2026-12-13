@@ -842,6 +842,91 @@ function doLogout() {
   simulatePage('login');
 }
 
+// ===== 탭 전환 (프로그래밍 방식) =====
+function switchTab(tabName) {
+  document.querySelectorAll('.flow-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  const btn = document.querySelector('.flow-tab[data-tab="' + tabName + '"]');
+  if (btn) btn.classList.add('active');
+  const panel = document.getElementById('tab-' + tabName);
+  if (panel) panel.classList.add('active');
+  if (tabName === 'mybook') showMybookList();
+  window.scrollTo(0, 0);
+}
+
+// ===== 내 예약 서브뷰 전환 =====
+function hideAllMybookViews() {
+  document.querySelectorAll('#tab-mybook .mybook-view').forEach(v => v.classList.remove('active'));
+}
+
+function showMybookList() {
+  hideAllMybookViews();
+  const list = document.getElementById('mybookList');
+  if (list) list.classList.add('active');
+  const flowSection = document.getElementById('mybookFlowSection');
+  if (flowSection) flowSection.style.display = 'none';
+  console.log('[GraphQL] POST https://m.booking.naver.com/graphql?opName=myBookings');
+}
+
+function showBookingDetail(id) {
+  hideAllMybookViews();
+  const detail = document.getElementById('mybookDetail-' + id);
+  if (detail) detail.classList.add('active');
+  const flowSection = document.getElementById('mybookFlowSection');
+  if (flowSection) flowSection.style.display = 'none';
+  console.log('[GraphQL] POST https://m.booking.naver.com/graphql?opName=bookingDetail → bookingId=' + id);
+}
+
+function showCancelConfirm(id) {
+  hideAllMybookViews();
+  const cancel = document.getElementById('mybookCancel');
+  if (cancel) cancel.classList.add('active');
+  const flowSection = document.getElementById('mybookFlowSection');
+  if (flowSection) flowSection.style.display = 'none';
+}
+
+function submitCancel() {
+  const reason = document.querySelector('input[name="cancelReason"]:checked');
+  const reasonText = reason ? reason.parentElement.textContent.trim() : '단순 변심';
+  const reasonValue = reason ? reason.value : 'CHANGE_OF_MIND';
+
+  console.log('[GraphQL] POST https://m.booking.naver.com/graphql?opName=cancelBooking');
+  console.log('  variables:', JSON.stringify({
+    bookingId: 'BK_20261214_143052',
+    cancelReason: reasonValue,
+    cancelReasonText: reasonText
+  }));
+
+  const doneDate = document.getElementById('cancelDoneDate');
+  const doneReason = document.getElementById('cancelDoneReason');
+  if (doneDate) doneDate.textContent = new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+  if (doneReason) doneReason.textContent = reasonText;
+
+  hideAllMybookViews();
+  const done = document.getElementById('mybookCancelDone');
+  if (done) done.classList.add('active');
+  const flowSection = document.getElementById('mybookFlowSection');
+  if (flowSection) flowSection.style.display = 'block';
+
+  console.log('[GraphQL] Response: { data: { cancelBooking: { status: "CANCELLED" } } }');
+}
+
+// ===== 내 예약 필터 =====
+document.querySelectorAll('.mybook-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mybook-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.mybook-card').forEach(card => {
+      if (filter === 'all' || card.dataset.status === filter) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
 // 초기 렌더링
 renderCalendar();
 selectDate('2026-12-14');

@@ -15,11 +15,11 @@
       <h1 class="top-title">네이버 예약 메시지 플로우</h1>
     </header>
     <nav class="flow-tabs">
-      <button class="flow-tab active" data-tab="form">예약 폼</button>
-      <button class="flow-tab" data-tab="success">성공</button>
-      <button class="flow-tab" data-tab="fail">실패</button>
-      <button class="flow-tab" data-tab="cancel">취소</button>
-      <button class="flow-tab" data-tab="compare">비교</button>
+      <button class="flow-tab active" data-tab="form">예약</button>
+      <button class="flow-tab" data-tab="success">완료</button>
+      <button class="flow-tab" data-tab="mybook">내 예약</button>
+      <button class="flow-tab" data-tab="fail">에러</button>
+      <button class="flow-tab" data-tab="compare">메시지</button>
     </nav>
 
     <!-- ============================================================ -->
@@ -442,6 +442,58 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
     <!-- TAB 2: 성공 플로우 (실제 네이버 GraphQL 구조)                     -->
     <!-- ============================================================ -->
     <div class="tab-content" id="tab-success">
+
+      <!-- ===== 실제 예약 완료 확인 페이지 ===== -->
+      <div class="real-page-view" id="completionPage">
+        <div class="naver-page-header">
+          <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#03C75A"/><text x="12" y="17" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">N</text></svg>
+          <span>네이버 예약</span>
+        </div>
+
+        <div class="completion-hero">
+          <div class="completion-check">
+            <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#03C75A"/><path d="M20 32l8 8 16-16" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <h2 class="completion-title">예약이 완료되었습니다</h2>
+          <p class="completion-sub">카카오톡 알림톡으로 예약 확인 메시지가 발송됩니다</p>
+        </div>
+
+        <div class="completion-card">
+          <div class="completion-shop-row">
+            <div class="completion-shop-thumb">🎫</div>
+            <div>
+              <div class="completion-shop-name">치이카와샵 용산점</div>
+              <div class="completion-shop-cate">팝업스토어 · 예매</div>
+            </div>
+          </div>
+          <div class="completion-divider"></div>
+          <div class="completion-info-row"><span>예약번호</span><strong class="text-green">BK_20261214_143052</strong></div>
+          <div class="completion-info-row"><span>날짜 / 시간</span><strong>2026.12.14 (월) 11:30</strong></div>
+          <div class="completion-info-row"><span>수량</span><strong>입장권 1매</strong></div>
+          <div class="completion-info-row"><span>예약자</span><strong>홍길동</strong></div>
+          <div class="completion-info-row"><span>연락처</span><strong>010-****-5678</strong></div>
+          <div class="completion-info-row"><span>상태</span><strong class="text-green">예약 확정</strong></div>
+        </div>
+
+        <div class="completion-notice">
+          <div class="completion-notice-item">입장 시 실물/모바일 신분증과 본인 명의 예약 화면을 제시해 주세요</div>
+          <div class="completion-notice-item">예약 취소는 해당 입장 시간 전까지 가능합니다</div>
+          <div class="completion-notice-item">기간 내 1인 1매 · 1회 예약</div>
+        </div>
+
+        <div class="completion-actions">
+          <button class="btn-completion-primary" onclick="switchTab('mybook')">내 예약 확인</button>
+          <button class="btn-completion-secondary" onclick="switchTab('form')">홈으로 돌아가기</button>
+        </div>
+
+        <div class="completion-graphql-hint">
+          <span class="hint-badge">GraphQL</span>
+          POST m.booking.naver.com/graphql?opName=createBooking → <code>{ data: { createBooking: { bookingId, status: "CONFIRMED" } } }</code>
+        </div>
+      </div>
+
+      <div class="section-divider-label">↓ 위 화면의 FE↔BE 메시지 플로우 ↓</div>
+
       <div class="flow-container">
         <h2 class="flow-title">예약 성공 플로우</h2>
         <p class="flow-desc">실제 네이버 내부 GraphQL 엔드포인트 기반 메시지 흐름<br>(소스: cronoth/naver-booking-slot-watch, DuckOnDesk/naver-booking-monitor)</p>
@@ -940,233 +992,359 @@ _CLOSED_TEXT_PATTERNS = [
     </div>
 
     <!-- ============================================================ -->
-    <!-- TAB 4: 취소 플로우                                              -->
+    <!-- TAB 4: 내 예약 (예약 목록 → 상세 → 취소 플로우)                     -->
     <!-- ============================================================ -->
-    <div class="tab-content" id="tab-cancel">
-      <div class="flow-container">
-        <h2 class="flow-title">예약 취소 플로우</h2>
-        <p class="flow-desc">MY플레이스 → 예약 내역 → 취소까지의 메시지 흐름</p>
+    <div class="tab-content" id="tab-mybook">
 
-        <div class="flow-step">
-          <div class="step-num orange">1</div>
-          <div class="step-content">
-            <div class="step-label fe">FE 화면</div>
-            <h4>MY플레이스 → 예약 내역</h4>
-            <div class="step-ui">
-              <p class="ui-label">FE UI: 예약 내역 화면</p>
-              <div class="ui-preview myplace-state">
-                <div class="myplace-card">
-                  <div class="myplace-status confirmed">예약 확정</div>
-                  <div class="myplace-info">
-                    <strong>치이카와샵 용산점</strong>
-                    <p>2026.12.14 (월) 18:00 · 성인 2명</p>
-                    <p class="myplace-id">예약번호 BK_20261214_003847</p>
-                  </div>
-                  <div class="myplace-actions">
-                    <button class="myplace-btn">예약 변경</button>
-                    <button class="myplace-btn cancel">예약 취소</button>
-                  </div>
-                </div>
-              </div>
+      <!-- ===== SUB-VIEW A: 내 예약 목록 ===== -->
+      <div class="mybook-view active" id="mybookList">
+        <div class="naver-page-header">
+          <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#03C75A"/><text x="12" y="17" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">N</text></svg>
+          <span>MY플레이스</span>
+          <span class="page-header-sub">예약 내역</span>
+        </div>
+
+        <div class="mybook-filter-bar">
+          <button class="mybook-filter active" data-filter="all">전체</button>
+          <button class="mybook-filter" data-filter="confirmed">예약 확정</button>
+          <button class="mybook-filter" data-filter="used">사용 완료</button>
+          <button class="mybook-filter" data-filter="cancelled">취소됨</button>
+        </div>
+
+        <div class="mybook-card" data-status="confirmed" onclick="showBookingDetail('bk1')">
+          <div class="mybook-card-header">
+            <span class="mybook-status confirmed">예약 확정</span>
+            <span class="mybook-date">2026.12.14 (월)</span>
+          </div>
+          <div class="mybook-card-body">
+            <div class="mybook-thumb">🎫</div>
+            <div class="mybook-info">
+              <div class="mybook-shop">치이카와샵 용산점</div>
+              <div class="mybook-detail-text">입장권 1매 · 11:30</div>
+              <div class="mybook-id">BK_20261214_143052</div>
             </div>
+            <div class="mybook-arrow">›</div>
           </div>
         </div>
 
-        <div class="flow-step">
-          <div class="step-num orange">2</div>
-          <div class="step-content">
-            <div class="step-label fe">FE 화면</div>
-            <h4>취소 사유 선택 바텀시트</h4>
-            <div class="step-ui">
-              <p class="ui-label">FE UI: 취소 사유 선택</p>
-              <div class="ui-preview cancel-reason-state">
-                <div class="reason-sheet">
-                  <h4 class="reason-title">취소 사유를 선택해주세요</h4>
-                  <label class="reason-item"><input type="radio" name="reason" checked> 단순 변심</label>
-                  <label class="reason-item"><input type="radio" name="reason"> 일정 변경</label>
-                  <label class="reason-item"><input type="radio" name="reason"> 다른 업체로 변경</label>
-                  <label class="reason-item"><input type="radio" name="reason"> 예약 실수</label>
-                  <label class="reason-item"><input type="radio" name="reason"> 기타</label>
-                  <div class="reason-warning">
-                    <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#FF8A00" stroke-width="2" fill="none"/><path d="M12 8v4M12 16h.01" stroke="#FF8A00" stroke-width="2" stroke-linecap="round"/></svg>
-                    <span>취소 후에는 복구할 수 없습니다.</span>
-                  </div>
-                  <button class="reason-submit">예약 취소하기</button>
-                </div>
-              </div>
+        <div class="mybook-card" data-status="used" onclick="showBookingDetail('bk2')">
+          <div class="mybook-card-header">
+            <span class="mybook-status used">사용 완료</span>
+            <span class="mybook-date">2026.12.10 (목)</span>
+          </div>
+          <div class="mybook-card-body">
+            <div class="mybook-thumb">🎫</div>
+            <div class="mybook-info">
+              <div class="mybook-shop">치이카와샵 용산점</div>
+              <div class="mybook-detail-text">입장권 1매 · 14:00</div>
+              <div class="mybook-id">BK_20261210_092311</div>
             </div>
+            <div class="mybook-arrow">›</div>
           </div>
         </div>
 
-        <div class="flow-step">
-          <div class="step-num orange">3</div>
-          <div class="step-content">
-            <div class="step-label fe">FE → BE (취소 요청)</div>
-            <h4>취소 요청 제출</h4>
-            <div class="msg-json">
-              <pre>{
-  "bookingId": "BK_20261214_003847",
-  "businessId": "472710",
-  "bizItemId": "7804183",
+        <div class="mybook-card" data-status="cancelled" onclick="showBookingDetail('bk3')">
+          <div class="mybook-card-header">
+            <span class="mybook-status cancelled">취소됨</span>
+            <span class="mybook-date">2026.12.08 (화)</span>
+          </div>
+          <div class="mybook-card-body">
+            <div class="mybook-thumb">🎫</div>
+            <div class="mybook-info">
+              <div class="mybook-shop">치이카와샵 용산점</div>
+              <div class="mybook-detail-text">입장권 1매 · 16:30</div>
+              <div class="mybook-id">BK_20261208_110455</div>
+            </div>
+            <div class="mybook-arrow">›</div>
+          </div>
+        </div>
+
+        <div class="mybook-empty-hint">최근 6개월 이내 예약 내역이 표시됩니다</div>
+
+        <div class="completion-graphql-hint">
+          <span class="hint-badge">GraphQL</span>
+          POST /graphql?opName=myBookings → <code>{ data: { myBookings: [ { bookingId, status, bizItem, schedule } ] } }</code>
+        </div>
+      </div>
+
+      <!-- ===== SUB-VIEW B1: 예약 상세 (확정) ===== -->
+      <div class="mybook-view" id="mybookDetail-bk1">
+        <div class="naver-page-header">
+          <button class="page-back-btn" onclick="showMybookList()">‹</button>
+          <span>예약 상세</span>
+        </div>
+        <div class="detail-status-banner confirmed">
+          <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#03C75A"/><path d="M8 12l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          예약 확정
+        </div>
+        <div class="detail-card">
+          <div class="detail-shop-row">
+            <div class="detail-shop-thumb">🎫</div>
+            <div>
+              <div class="detail-shop-name">치이카와샵 용산점</div>
+              <div class="detail-shop-cate">팝업스토어 · 예매</div>
+            </div>
+          </div>
+          <div class="detail-divider"></div>
+          <div class="detail-info-row"><span>예약번호</span><strong>BK_20261214_143052</strong></div>
+          <div class="detail-info-row"><span>날짜</span><strong>2026.12.14 (월)</strong></div>
+          <div class="detail-info-row"><span>시간</span><strong>11:30</strong></div>
+          <div class="detail-info-row"><span>상품</span><strong>입장권 1매</strong></div>
+          <div class="detail-info-row"><span>예약자</span><strong>홍길동</strong></div>
+          <div class="detail-info-row"><span>연락처</span><strong>010-1234-5678</strong></div>
+          <div class="detail-info-row"><span>결제</span><strong>네이버페이 0원 (무료)</strong></div>
+        </div>
+        <div class="detail-notice">
+          <h4>이용 안내</h4>
+          <ul>
+            <li>입장 시 실물/모바일 신분증과 본인 명의 예약 화면을 제시해 주세요</li>
+            <li>기간 내 1인 1매 · 1회 예약</li>
+            <li>예약 시간 10분 전부터 입장 가능</li>
+            <li>노쇼(No-show) 시 향후 예약이 제한될 수 있습니다</li>
+          </ul>
+        </div>
+        <div class="detail-actions">
+          <button class="detail-btn-cancel" onclick="showCancelConfirm('bk1')">예약 취소</button>
+        </div>
+        <div class="completion-graphql-hint">
+          <span class="hint-badge">GraphQL</span>
+          POST /graphql?opName=bookingDetail → <code>{ data: { booking: { bookingId, status, bizItem, schedule, bookerInfo } } }</code>
+        </div>
+      </div>
+
+      <!-- ===== SUB-VIEW B2: 예약 상세 (사용 완료) ===== -->
+      <div class="mybook-view" id="mybookDetail-bk2">
+        <div class="naver-page-header">
+          <button class="page-back-btn" onclick="showMybookList()">‹</button>
+          <span>예약 상세</span>
+        </div>
+        <div class="detail-status-banner used">
+          <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#999"/><path d="M8 12l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          사용 완료
+        </div>
+        <div class="detail-card">
+          <div class="detail-shop-row">
+            <div class="detail-shop-thumb">🎫</div>
+            <div>
+              <div class="detail-shop-name">치이카와샵 용산점</div>
+              <div class="detail-shop-cate">팝업스토어 · 예매</div>
+            </div>
+          </div>
+          <div class="detail-divider"></div>
+          <div class="detail-info-row"><span>예약번호</span><strong>BK_20261210_092311</strong></div>
+          <div class="detail-info-row"><span>날짜</span><strong>2026.12.10 (목)</strong></div>
+          <div class="detail-info-row"><span>시간</span><strong>14:00</strong></div>
+          <div class="detail-info-row"><span>상품</span><strong>입장권 1매</strong></div>
+          <div class="detail-info-row"><span>예약자</span><strong>홍길동</strong></div>
+        </div>
+        <div class="detail-review-prompt">
+          <div class="review-prompt-icon">⭐</div>
+          <div>
+            <strong>방문은 어떠셨나요?</strong>
+            <p>리뷰를 작성해 주세요</p>
+          </div>
+          <button class="review-btn">리뷰 작성</button>
+        </div>
+      </div>
+
+      <!-- ===== SUB-VIEW B3: 예약 상세 (취소됨) ===== -->
+      <div class="mybook-view" id="mybookDetail-bk3">
+        <div class="naver-page-header">
+          <button class="page-back-btn" onclick="showMybookList()">‹</button>
+          <span>예약 상세</span>
+        </div>
+        <div class="detail-status-banner cancelled">
+          <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF4D4D"/><path d="M9 9l6 6M15 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          취소됨
+        </div>
+        <div class="detail-card">
+          <div class="detail-shop-row">
+            <div class="detail-shop-thumb">🎫</div>
+            <div>
+              <div class="detail-shop-name">치이카와샵 용산점</div>
+              <div class="detail-shop-cate">팝업스토어 · 예매</div>
+            </div>
+          </div>
+          <div class="detail-divider"></div>
+          <div class="detail-info-row"><span>예약번호</span><strong>BK_20261208_110455</strong></div>
+          <div class="detail-info-row"><span>날짜</span><strong>2026.12.08 (화)</strong></div>
+          <div class="detail-info-row"><span>시간</span><strong>16:30</strong></div>
+          <div class="detail-info-row"><span>상품</span><strong>입장권 1매</strong></div>
+          <div class="detail-info-row"><span>취소일</span><strong class="text-red">2026.12.07</strong></div>
+          <div class="detail-info-row"><span>취소 사유</span><strong>단순 변심</strong></div>
+          <div class="detail-info-row"><span>환불</span><strong>네이버페이 0원 환불 완료</strong></div>
+        </div>
+      </div>
+
+      <!-- ===== SUB-VIEW C: 취소 확인 ===== -->
+      <div class="mybook-view" id="mybookCancel">
+        <div class="naver-page-header">
+          <button class="page-back-btn" onclick="showBookingDetail('bk1')">‹</button>
+          <span>예약 취소</span>
+        </div>
+        <div class="cancel-confirm-card">
+          <h3 class="cancel-confirm-title">예약을 취소하시겠습니까?</h3>
+          <div class="cancel-booking-summary">
+            <div class="cancel-summary-row"><span>업체</span><strong>치이카와샵 용산점</strong></div>
+            <div class="cancel-summary-row"><span>일시</span><strong>2026.12.14 (월) 11:30</strong></div>
+            <div class="cancel-summary-row"><span>상품</span><strong>입장권 1매</strong></div>
+            <div class="cancel-summary-row"><span>예약번호</span><strong>BK_20261214_143052</strong></div>
+          </div>
+          <div class="cancel-reason-section">
+            <h4>취소 사유를 선택해 주세요</h4>
+            <label class="cancel-reason-item"><input type="radio" name="cancelReason" value="CHANGE_OF_MIND" checked> 단순 변심</label>
+            <label class="cancel-reason-item"><input type="radio" name="cancelReason" value="SCHEDULE_CHANGE"> 일정 변경</label>
+            <label class="cancel-reason-item"><input type="radio" name="cancelReason" value="OTHER_SHOP"> 다른 업체로 변경</label>
+            <label class="cancel-reason-item"><input type="radio" name="cancelReason" value="MISTAKE"> 예약 실수</label>
+            <label class="cancel-reason-item"><input type="radio" name="cancelReason" value="ETC"> 기타</label>
+          </div>
+          <div class="cancel-policy-box">
+            <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#FF8A00" stroke-width="2" fill="none"/><path d="M12 8v4M12 16h.01" stroke="#FF8A00" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>
+              <strong>취소 규정 안내</strong>
+              <p>취소 후에는 복구할 수 없으며, 기간 내 재예약이 불가합니다 (1인 1매).</p>
+              <p>취소 수수료: 무료 (입장 시간 전 취소 시)</p>
+            </div>
+          </div>
+          <div class="cancel-actions">
+            <button class="cancel-btn-back" onclick="showBookingDetail('bk1')">돌아가기</button>
+            <button class="cancel-btn-submit" onclick="submitCancel()">예약 취소하기</button>
+          </div>
+          <div class="completion-graphql-hint">
+            <span class="hint-badge">GraphQL</span>
+            POST /graphql?opName=cancelBooking → <code>{ bookingId, cancelReason, cancelReasonText }</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUB-VIEW D: 취소 완료 ===== -->
+      <div class="mybook-view" id="mybookCancelDone">
+        <div class="naver-page-header">
+          <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#03C75A"/><text x="12" y="17" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">N</text></svg>
+          <span>네이버 예약</span>
+        </div>
+        <div class="cancel-done-hero">
+          <div class="cancel-done-check">
+            <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FF4D4D"/><path d="M22 22l20 20M42 22L22 42" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+          </div>
+          <h2 class="cancel-done-title">예약이 취소되었습니다</h2>
+          <p class="cancel-done-sub">환불은 결제 수단에 따라 3~5영업일 소요됩니다</p>
+        </div>
+        <div class="cancel-done-card">
+          <div class="cancel-done-info-row"><span>예약번호</span><strong>BK_20261214_143052</strong></div>
+          <div class="cancel-done-info-row"><span>취소일</span><strong id="cancelDoneDate">2026.12.13</strong></div>
+          <div class="cancel-done-info-row"><span>취소 사유</span><strong id="cancelDoneReason">단순 변심</strong></div>
+          <div class="cancel-done-info-row"><span>환불 금액</span><strong>0원 (무료 예약)</strong></div>
+        </div>
+        <div class="cancel-done-noti">
+          <div class="noti-icon">🔔</div>
+          <div>
+            <strong>알림톡 발송 완료</strong>
+            <p>카카오톡으로 취소 확인 메시지가 발송되었습니다</p>
+          </div>
+        </div>
+        <div class="cancel-done-actions">
+          <button class="btn-completion-primary" onclick="showMybookList()">내 예약 목록</button>
+          <button class="btn-completion-secondary" onclick="switchTab('form')">홈으로 돌아가기</button>
+        </div>
+        <div class="completion-graphql-hint">
+          <span class="hint-badge">GraphQL</span>
+          Response: <code>{ data: { cancelBooking: { bookingId, status: "CANCELLED", cancelledAt, refund } } }</code>
+        </div>
+      </div>
+
+      <!-- ===== 하단: 취소 메시지 플로우 ===== -->
+      <div class="mybook-flow-section" id="mybookFlowSection">
+        <div class="section-divider-label">↓ 취소 FE↔BE 메시지 플로우 ↓</div>
+        <div class="flow-container">
+          <h2 class="flow-title">예약 취소 플로우</h2>
+          <p class="flow-desc">MY플레이스 → 예약 내역 → 취소까지의 메시지 흐름</p>
+
+          <div class="flow-step">
+            <div class="step-num orange">1</div>
+            <div class="step-content">
+              <div class="step-label fe">FE → BE</div>
+              <h4>예약 목록 조회</h4>
+              <div class="msg-json">
+                <pre>POST /graphql?opName=myBookings
+{ "query": "query myBookings { myBookings { bookingId status bizItem { name } schedule { date time } } }" }</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-num orange">2</div>
+            <div class="step-content">
+              <div class="step-label be-fe">BE → FE</div>
+              <h4>예약 목록 응답</h4>
+              <div class="msg-json success-border">
+                <pre>{
+  "data": {
+    "myBookings": [{
+      "bookingId": "BK_20261214_143052",
+      "status": "CONFIRMED",
+      "bizItem": { "name": "입장권" },
+      "schedule": { "date": "2026-12-14", "time": "11:30" }
+    }]
+  }
+}</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-num orange">3</div>
+            <div class="step-content">
+              <div class="step-label fe">FE → BE (취소 요청)</div>
+              <h4>취소 요청 제출</h4>
+              <div class="msg-json">
+                <pre>POST /graphql?opName=cancelBooking
+{
+  "bookingId": "BK_20261214_143052",
   "cancelReason": "CHANGE_OF_MIND",
   "cancelReasonText": "단순 변심"
 }</pre>
-            </div>
-            <div class="step-ui">
-              <p class="ui-label">FE UI 상태</p>
-              <div class="ui-preview loading-state">
-                <div class="spinner-sm"></div>
-                <span>예약을 취소하고 있습니다...</span>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="flow-step">
-          <div class="step-num orange">4</div>
-          <div class="step-content">
-            <div class="step-label be">BE 내부 처리</div>
-            <h4>취소 처리</h4>
-            <div class="msg-json">
-              <pre>// BE 내부 처리 순서
-1. 취소 가능 기한 확인
-2. 취소 수수료 계산
-3. 예약 상태 변경 → "CANCELLED"
-4. 슬롯 가용성 복구
-   ※ unitStock=0인 경우 취소해도 복구 안 됨
-   ※ 판매자가 직접 capacity를 열어야 함
-5. 환불 처리</pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="flow-step">
-          <div class="step-num orange">5</div>
-          <div class="step-content">
-            <div class="step-label be-fe">BE → FE</div>
-            <h4>취소 성공 응답</h4>
-            <div class="msg-json success-border">
-              <pre>{
-  "bookingId": "BK_20261214_003847",
-  "status": "CANCELLED",
-  "cancelledAt": "2026-12-12T10:00:00+09:00",
-  "refund": {
-    "amount": 130000,
-    "fee": 0,
-    "method": "NAVER_PAY",
-    "estimatedRefundDays": "3~5영업일"
+          <div class="flow-step">
+            <div class="step-num orange">4</div>
+            <div class="step-content">
+              <div class="step-label be-fe">BE → FE</div>
+              <h4>취소 성공 응답</h4>
+              <div class="msg-json success-border">
+                <pre>{
+  "data": {
+    "cancelBooking": {
+      "bookingId": "BK_20261214_143052",
+      "status": "CANCELLED",
+      "cancelledAt": "2026-12-13T14:30:00+09:00",
+      "refund": { "amount": 0, "fee": 0, "method": "NAVER_PAY" }
+    }
   }
 }</pre>
-            </div>
-            <div class="step-ui">
-              <p class="ui-label">FE UI: 취소 완료</p>
-              <div class="ui-preview cancel-done-state">
-                <div class="cancel-done-icon">
-                  <svg width="28" height="28" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#FF4D4D"/><path d="M17 17l14 14M31 17L17 31" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
-                </div>
-                <div>
-                  <strong>예약이 취소되었습니다</strong>
-                  <p>환불 금액: 130,000원 (3~5영업일 소요)</p>
-                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="flow-step">
-          <div class="step-num orange">6</div>
-          <div class="step-content">
-            <div class="step-label be">BE 후속 처리</div>
-            <h4>취소 알림 발송</h4>
-            <div class="msg-json">
-              <pre>// 비동기 이벤트
-Event: BOOKING_CANCELLED
+          <div class="flow-step">
+            <div class="step-num orange">5</div>
+            <div class="step-content">
+              <div class="step-label be">BE 후속 처리</div>
+              <h4>취소 후 이벤트</h4>
+              <div class="msg-json">
+                <pre>Event: BOOKING_CANCELLED
 → 카카오 알림톡 (취소 확인)
 → 업체 대시보드 알림
+→ 슬롯 가용성 복구 (unitStock > 0인 경우)
 → 리마인더 스케줄 삭제</pre>
-            </div>
-            <div class="step-ui">
-              <p class="ui-label">사용자에게 도착하는 알림톡</p>
-              <div class="ui-preview noti-state">
-                <div class="noti-icon">🔔</div>
-                <div>
-                  <strong>[네이버 예약] 예약 취소 완료</strong>
-                  <p>치이카와샵 용산점 12/14(월) 18:00 예약이 취소되었습니다. 환불: 130,000원</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="divider-thick" style="margin: 24px -16px;"></div>
-
-        <h3 class="flow-title" style="font-size:16px;">취소 실패 케이스</h3>
-
-        <div class="fail-case">
-          <h3 class="case-title"><span class="case-badge orange-badge">CASE A</span> 취소 불가 (기한 초과)</h3>
-          <div class="flow-step">
-            <div class="step-num red">1</div>
-            <div class="step-content">
-              <div class="step-label be-fe">BE → FE</div>
-              <h4>취소 기한 초과</h4>
-              <div class="msg-json fail-border">
-                <pre>{
-  "error": "CANCEL_DEADLINE_PASSED",
-  "message": "취소 가능 기한이 지났습니다.",
-  "cancelDeadline": "2026-12-13T18:00:00+09:00",
-  "contactPhone": "02-1234-5678"
-}</pre>
-              </div>
-              <div class="step-ui">
-                <p class="ui-label">FE UI 상태</p>
-                <div class="ui-preview fail-state warn">
-                  <div class="ui-fail-icon">⏰</div>
-                  <div>
-                    <strong>취소 가능 기한이 지났습니다</strong>
-                    <p>업체에 직접 연락해주세요: 02-1234-5678</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fail-case">
-          <h3 class="case-title"><span class="case-badge orange-badge">CASE B</span> 취소 수수료 발생</h3>
-          <div class="flow-step">
-            <div class="step-num red">1</div>
-            <div class="step-content">
-              <div class="step-label be-fe">BE → FE</div>
-              <h4>수수료 사전 확인</h4>
-              <div class="msg-json" style="border-left: 3px solid #FF8A00;">
-                <pre>{
-  "cancelFee": 13000,
-  "refundAmount": 117000,
-  "cancelPolicy": {
-    "feeRatio": 0.1,
-    "description": "예약일 1일 전 취소: 10%"
-  },
-  "requiresConfirmation": true
-}</pre>
-              </div>
-              <div class="step-ui">
-                <p class="ui-label">FE UI: 수수료 확인 팝업</p>
-                <div class="ui-preview fail-state warn">
-                  <div class="ui-fail-icon">💰</div>
-                  <div>
-                    <strong>취소 수수료가 발생합니다</strong>
-                    <p>수수료: 13,000원 (10%) / 환불: 117,000원</p>
-                    <div style="display:flex; gap:6px; margin-top:6px;">
-                      <button class="ui-btn-retry" style="background:#999;">취소 안 함</button>
-                      <button class="ui-btn-retry">취소 진행</button>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
     </div>
 
     <!-- ============================================================ -->
