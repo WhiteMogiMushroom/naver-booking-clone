@@ -99,7 +99,7 @@ const MockServer = {
 
   // opName=schedule (일간 스케줄 조회)
   schedule(startDateTime, endDateTime) {
-    console.log('%c[GraphQL] POST /graphql?opName=schedule', 'color: #1976D2; font-weight: bold;');
+    console.log('%c[GraphQL] POST https://m.booking.naver.com/graphql?opName=schedule', 'color: #1976D2; font-weight: bold;');
     const request = {
       operationName: 'schedule',
       variables: {
@@ -139,7 +139,7 @@ const MockServer = {
 
   // opName=hourlySchedule (시간별 스케줄 조회)
   hourlySchedule(startDateTime, endDateTime) {
-    console.log('%c[GraphQL] POST /graphql?opName=hourlySchedule', 'color: #1976D2; font-weight: bold;');
+    console.log('%c[GraphQL] POST https://m.booking.naver.com/graphql?opName=hourlySchedule', 'color: #1976D2; font-weight: bold;');
     const request = {
       operationName: 'hourlySchedule',
       variables: {
@@ -181,7 +181,7 @@ const MockServer = {
 
   // opName=business (업체 정보 + 제한)
   business() {
-    console.log('%c[GraphQL] POST /graphql?opName=business', 'color: #1976D2; font-weight: bold;');
+    console.log('%c[GraphQL] POST https://m.booking.naver.com/graphql?opName=business', 'color: #1976D2; font-weight: bold;');
     const response = {
       data: {
         business: {
@@ -196,7 +196,7 @@ const MockServer = {
 
   // opName=bizItems (상품 정보 + 1인당 제한)
   bizItems() {
-    console.log('%c[GraphQL] POST /graphql?opName=bizItems', 'color: #1976D2; font-weight: bold;');
+    console.log('%c[GraphQL] POST https://m.booking.naver.com/graphql?opName=bizItems', 'color: #1976D2; font-weight: bold;');
     const response = {
       data: {
         bizItems: [{
@@ -595,7 +595,7 @@ function renderCalendar() {
   // schedule API 호출 로그
   const startDT = y + '-' + String(m).padStart(2, '0') + '-01T00:00:00+09:00';
   const endDT = y + '-' + String(m).padStart(2, '0') + '-' + String(daysInMonth).padStart(2, '0') + 'T23:59:59+09:00';
-  console.log('%c[GraphQL] POST /graphql?opName=schedule', 'color: #1976D2; font-weight: bold;');
+  console.log('%c[GraphQL] POST https://m.booking.naver.com/graphql?opName=schedule', 'color: #1976D2; font-weight: bold;');
   console.log(JSON.stringify({
     operationName: 'schedule',
     variables: { scheduleParams: {
@@ -670,7 +670,7 @@ function selectDate(dateStr) {
 
   // hourlySchedule API 호출
   const startDT = dateStr + 'T00:00:00+09:00';
-  console.log('%c[GraphQL] POST /graphql?opName=hourlySchedule', 'color: #1976D2; font-weight: bold;');
+  console.log('%c[GraphQL] POST https://m.booking.naver.com/graphql?opName=hourlySchedule', 'color: #1976D2; font-weight: bold;');
   console.log(JSON.stringify({
     operationName: 'hourlySchedule',
     variables: { scheduleParams: {
