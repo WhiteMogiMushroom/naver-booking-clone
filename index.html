@@ -303,33 +303,51 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
         </div>
       </div>
 
+      <!-- URL 바 (실제 사이트 URL 구조 시뮬레이션) -->
+      <div class="url-bar" id="urlBar">
+        <span class="url-lock">🔒</span>
+        <span class="url-text" id="urlText">m.booking.naver.com/booking/12/bizes/1595334/items/8255196</span>
+      </div>
+
       <section class="shop-info">
         <div class="shop-thumb-img" style="background-color:#ffe8ec;">🎫</div>
         <div class="shop-detail">
           <span class="shop-category">팝업스토어 · 예매</span>
           <h2 class="shop-name">치이카와샵 용산점</h2>
           <p class="shop-address">서울 용산구 한강대로 405 용산아이파크몰 4F</p>
-          <div class="shop-notice">
-            <span class="notice-badge">안내</span>
-            날짜와 회차를 선택해 주세요
-          </div>
         </div>
       </section>
 
-      <div class="divider-thick"></div>
+      <!-- 실제 네이버 예약 페이지 내부 탭 (예약하기 / 상세정보 / 리뷰) -->
+      <div class="booking-inner-tabs">
+        <button class="booking-inner-tab active" data-inner="reserve" onclick="switchInnerTab('reserve')">예약하기</button>
+        <button class="booking-inner-tab" data-inner="detail" onclick="switchInnerTab('detail')">상세정보</button>
+        <button class="booking-inner-tab" data-inner="review" onclick="switchInnerTab('review')">리뷰 128</button>
+      </div>
+
+      <!-- 내부 탭: 예약하기 -->
+      <div class="booking-inner-content active" id="innerReserve">
+
+      <div class="date-slot-header" id="dateSlotHeader">
+        <span id="dateSlotLabel">날짜와 회차를 선택해 주세요.</span>
+      </div>
 
       <section class="section-block">
         <h3 class="section-label">날짜 선택</h3>
         <div class="calendar">
           <div class="cal-header">
             <button class="cal-nav" onclick="changeMonth(-1)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
-            <span class="cal-month" id="calMonth">2026년 12월</span>
+            <span class="cal-month" id="calMonth">2026.12</span>
             <button class="cal-nav" onclick="changeMonth(1)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
           </div>
-          <div class="cal-weekdays">
-            <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
-          </div>
-          <div class="cal-days" id="calDays"></div>
+          <table class="cal-table">
+            <thead>
+              <tr>
+                <th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th>
+              </tr>
+            </thead>
+            <tbody id="calDays"></tbody>
+          </table>
         </div>
         <div class="cal-api-hint" id="calApiHint"></div>
       </section>
@@ -370,6 +388,22 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
       </section>
       <div class="divider-thick"></div>
 
+      <!-- 예약 전 안내 (실제 사이트 구조) -->
+      <div class="divider-thick"></div>
+      <section class="section-block">
+        <div class="booking-notice-box">
+          <h4 class="booking-notice-title">예약 전 반드시 확인하세요!</h4>
+          <ul class="booking-notice-list">
+            <li>기간 내 1인 1매 · 1회 예약 가능합니다.</li>
+            <li>1 ID당 1회 결제만 가능합니다.</li>
+            <li>동반인은 별도 예약이 필요합니다.</li>
+            <li>복수 계정/중복 예약 시 예약이 취소될 수 있습니다.</li>
+            <li>입장 시 실물/모바일 신분증 + 본인 명의 예약 화면을 제시해 주세요.</li>
+            <li>노쇼(No-show) 시 향후 예약이 제한될 수 있습니다.</li>
+          </ul>
+        </div>
+      </section>
+
       <section class="section-block">
         <h3 class="section-label">운영 조건</h3>
         <div class="operation-rules">
@@ -388,6 +422,63 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
         <label class="agree-item"><input type="checkbox" class="chk" checked><span class="checkmark"></span><span class="agree-text">개인정보 수집 및 이용 동의 <span class="required">(필수)</span></span></label>
         <label class="agree-item"><input type="checkbox" class="chk" checked><span class="checkmark"></span><span class="agree-text">개인정보 제3자 제공 동의 <span class="required">(필수)</span></span></label>
       </section>
+
+      </div><!-- /innerReserve -->
+
+      <!-- 내부 탭: 상세정보 -->
+      <div class="booking-inner-content" id="innerDetail">
+        <div class="inner-detail-section">
+          <h3>업체 소개</h3>
+          <p>치이카와샵 용산점은 나가노 작가의 인기 캐릭터 '치이카와'를 테마로 한 공식 팝업스토어입니다.</p>
+          <div class="inner-detail-info">
+            <div class="inner-detail-row"><span>위치</span><strong>서울 용산구 한강대로 405 용산아이파크몰 4F</strong></div>
+            <div class="inner-detail-row"><span>운영 기간</span><strong>2026.12.03 ~ 2027.03.12</strong></div>
+            <div class="inner-detail-row"><span>운영 시간</span><strong>11:00 ~ 21:00 (입장 마감 20:30)</strong></div>
+            <div class="inner-detail-row"><span>휴무일</span><strong>매주 월요일, 12/25(성탄절)</strong></div>
+            <div class="inner-detail-row"><span>입장료</span><strong>무료 (사전 예약 필수)</strong></div>
+          </div>
+          <h3>유의사항</h3>
+          <ul class="inner-detail-list">
+            <li>예약 시간 10분 전부터 입장 가능</li>
+            <li>관람 시간은 약 60분입니다</li>
+            <li>상품 구매는 예약자 본인만 가능합니다</li>
+            <li>반려동물 동반 입장 불가</li>
+            <li>음식물 반입 불가</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 내부 탭: 리뷰 -->
+      <div class="booking-inner-content" id="innerReview">
+        <div class="inner-review-section">
+          <div class="review-summary">
+            <div class="review-score">4.8</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-count">128개의 리뷰</div>
+          </div>
+          <div class="review-card">
+            <div class="review-card-header">
+              <strong>네이****</strong><span>2026.12.11</span>
+            </div>
+            <div class="review-card-stars">★★★★★</div>
+            <p>치이카와 굿즈도 다양하고 포토존도 예뻤어요! 평일 오전 시간대라 여유롭게 관람했습니다.</p>
+          </div>
+          <div class="review-card">
+            <div class="review-card-header">
+              <strong>하치****</strong><span>2026.12.10</span>
+            </div>
+            <div class="review-card-stars">★★★★☆</div>
+            <p>예약 없이는 입장이 안 돼서 꼭 사전 예약 필요합니다. 굿즈 종류가 많아서 좋았어요.</p>
+          </div>
+          <div class="review-card">
+            <div class="review-card-header">
+              <strong>모찌****</strong><span>2026.12.09</span>
+            </div>
+            <div class="review-card-stars">★★★★★</div>
+            <p>치이카와 덕후라면 꼭 가세요! 한정 굿즈 빨리 품절되니 오픈런 추천합니다.</p>
+          </div>
+        </div>
+      </div>
 
       <div class="bottom-bar">
         <button class="btn-reserve" id="btnReserve">동의하고 예약하기</button>

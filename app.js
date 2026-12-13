@@ -417,6 +417,19 @@ function simulatePage(state) {
 
   document.getElementById(cfg.btn).classList.add('active');
 
+  // URL 바 업데이트
+  const urlText = document.getElementById('urlText');
+  if (urlText) {
+    const urlMap = {
+      open: 'm.booking.naver.com/booking/12/bizes/1595334/items/8255196?area=ple&lang=ko&theme=place',
+      preopen: 'm.booking.naver.com/booking/12/bizes/1595334/items/8255196',
+      closed: 'm.booking.naver.com/error/ticket?type=InvalidBusiness&url=/booking/12/bizes/1595334',
+      blocked: 'm.booking.naver.com/error/ticket?type=InvalidBusiness&url=/booking/12/bizes/1595334',
+      login: 'nid.naver.com/nidlogin.login?url=m.booking.naver.com/booking/12/bizes/1595334/items/8255196',
+    };
+    urlText.textContent = urlMap[state] || urlMap.open;
+  }
+
   if (cfg.overlay) {
     document.getElementById(cfg.overlay).classList.add('show');
 
@@ -583,16 +596,20 @@ function changeMonth(delta) {
   renderTimeSlots();
 }
 
+const HOLIDAYS = {
+  '2026-12-25': '성탄절',
+  '2027-01-01': '새해 첫날',
+};
+
 function renderCalendar() {
   const y = CalendarState.year, m = CalendarState.month;
-  document.getElementById('calMonth').textContent = y + '년 ' + m + '월';
+  document.getElementById('calMonth').textContent = y + '.' + String(m).padStart(2, '0');
 
   const firstDay = new Date(y, m - 1, 1).getDay();
   const daysInMonth = new Date(y, m, 0).getDate();
   const today = new Date();
   const todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
 
-  // schedule API 호출 로그
   const startDT = y + '-' + String(m).padStart(2, '0') + '-01T00:00:00+09:00';
   const endDT = y + '-' + String(m).padStart(2, '0') + '-' + String(daysInMonth).padStart(2, '0') + 'T23:59:59+09:00';
   console.log('%c[GraphQL] POST https://m.booking.naver.com/graphql?opName=schedule', 'color: #1976D2; font-weight: bold;');
@@ -605,50 +622,65 @@ function renderCalendar() {
     }},
   }, null, 2));
 
+  // URL 바 업데이트
+  const urlText = document.getElementById('urlText');
+  if (urlText) {
+    urlText.textContent = 'm.booking.naver.com/booking/12/bizes/1595334/items/8255196?startDateTime=' + startDT + '&area=ple&lang=ko&theme=place';
+  }
+
   let html = '';
-  for (let i = 0; i < firstDay; i++) html += '<span class="empty"></span>';
+  let dayCount = 0;
+
+  html += '<tr>';
+  for (let i = 0; i < firstDay; i++) {
+    html += '<td class="cal-empty"></td>';
+    dayCount++;
+  }
 
   for (let d = 1; d <= daysInMonth; d++) {
+    if (dayCount > 0 && dayCount % 7 === 0) html += '</tr><tr>';
+
     const dateStr = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
     const dow = new Date(y, m - 1, d).getDay();
     const summary = MockServer.dailySummary[dateStr];
     const isPast = dateStr < todayStr;
     const isToday = dateStr === todayStr;
     const isSelected = dateStr === CalendarState.selectedDate;
+    const holiday = HOLIDAYS[dateStr];
 
-    let cls = 'day';
+    let cls = 'cal-day';
     if (dow === 0) cls += ' sun';
     if (dow === 6) cls += ' sat';
-
-    if (isPast) {
-      cls += ' past';
-    } else if (isSelected) {
-      cls += ' selected';
-    } else if (isToday) {
-      cls += ' today';
-    } else if (!summary || !summary.isSaleDay) {
-      cls += ' disabled';
-    } else if (!summary.hasBookableSlots) {
-      cls += ' soldout';
-    } else {
-      cls += ' available';
-    }
+    if (isPast) cls += ' past';
+    else if (isSelected) cls += ' selected';
+    else if (isToday) cls += ' today';
+    else if (!summary || !summary.isSaleDay) cls += ' disabled';
+    else if (!summary.hasBookableSlots) cls += ' soldout';
+    else cls += ' available';
 
     const clickable = !isPast && summary && summary.isSaleDay;
-    if (clickable) {
-      html += '<span class="' + cls + '" onclick="selectDate(\'' + dateStr + '\')">' + d;
-      if (summary && !summary.hasBookableSlots && summary.isSaleDay && !isSelected) {
-        html += '<span class="day-badge full-badge">매진</span>';
-      }
-      html += '</span>';
-    } else {
-      html += '<span class="' + cls + '">' + d + '</span>';
+
+    html += '<td class="' + cls + '" data-date="' + dateStr + '"';
+    if (clickable) html += ' onclick="selectDate(\'' + dateStr + '\')"';
+    html += '>';
+    html += '<span class="cal-day-num">' + d + '</span>';
+    if (isToday) html += '<span class="cal-day-label today-label">오늘</span>';
+    if (holiday) html += '<span class="cal-day-label holiday-label">' + holiday + '</span>';
+    if (summary && !summary.hasBookableSlots && summary.isSaleDay && !isSelected && !isPast) {
+      html += '<span class="cal-day-label full-label">매진</span>';
     }
+    html += '</td>';
+    dayCount++;
   }
+
+  while (dayCount % 7 !== 0) {
+    html += '<td class="cal-empty"></td>';
+    dayCount++;
+  }
+  html += '</tr>';
 
   document.getElementById('calDays').innerHTML = html;
 
-  // API 힌트
   const hint = document.getElementById('calApiHint');
   if (hint) {
     const availCount = Object.values(MockServer.dailySummary).filter(s =>
@@ -667,6 +699,16 @@ function selectDate(dateStr) {
   CalendarState.selectedDate = dateStr;
   CalendarState.selectedSlotTime = null;
   renderCalendar();
+
+  // 날짜/회차 헤더 업데이트
+  const headerLabel = document.getElementById('dateSlotLabel');
+  if (headerLabel) {
+    const d = new Date(dateStr);
+    const dow = ['일','월','화','수','목','금','토'][d.getDay()];
+    const mm = d.getMonth() + 1;
+    const dd = d.getDate();
+    headerLabel.textContent = mm + '.' + dd + '(' + dow + ') · 회차를 선택해 주세요.';
+  }
 
   // hourlySchedule API 호출
   const startDT = dateStr + 'T00:00:00+09:00';
@@ -720,13 +762,12 @@ function renderTimeSlots() {
   const summary = MockServer.dailySummary[dateStr];
 
   if (!daySlots) {
-    container.innerHTML = '';
     if (summary && !summary.isSaleDay) {
-      guide.textContent = '휴무일입니다';
+      container.innerHTML = '<div class="no-time-message"><span class="no-time-icon">📅</span>휴무일입니다</div>';
     } else {
-      guide.textContent = '해당 날짜에 예약 가능한 시간이 없습니다';
+      container.innerHTML = '<div class="no-time-message"><span class="no-time-icon">⏰</span>예약 가능한 시간이 없습니다.<br><span class="no-time-sub">다른 날짜를 선택해 주세요.</span></div>';
     }
-    guide.style.display = '';
+    guide.style.display = 'none';
     return;
   }
 
@@ -926,6 +967,18 @@ document.querySelectorAll('.mybook-filter').forEach(btn => {
     });
   });
 });
+
+// ===== 내부 탭 전환 (예약하기/상세정보/리뷰) =====
+function switchInnerTab(tabName) {
+  document.querySelectorAll('.booking-inner-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.booking-inner-content').forEach(c => c.classList.remove('active'));
+  const btn = document.querySelector('.booking-inner-tab[data-inner="' + tabName + '"]');
+  if (btn) btn.classList.add('active');
+  const panel = document.getElementById('inner' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+  if (panel) panel.classList.add('active');
+  const bottomBar = document.querySelector('#tab-form .bottom-bar');
+  if (bottomBar) bottomBar.style.display = tabName === 'reserve' ? '' : 'none';
+}
 
 // 초기 렌더링
 renderCalendar();
