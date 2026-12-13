@@ -297,28 +297,19 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
       </div>
 
       <section class="shop-info">
-        <div class="shop-thumb-img" style="background-color:#f0e6d3;">🍽️</div>
+        <div class="shop-thumb-img" style="background-color:#ffe8ec;">🎫</div>
         <div class="shop-detail">
-          <span class="shop-category">이탈리안 레스토랑</span>
-          <h2 class="shop-name">라 쿠치나 다이닝</h2>
-          <div class="shop-rating">
-            <span class="stars-sm">★★★★★</span>
-            <span class="rating-num">4.85</span>
-            <span class="rating-count">리뷰 324</span>
+          <span class="shop-category">팝업스토어 · 예매</span>
+          <h2 class="shop-name">치이카와샵 용산점</h2>
+          <p class="shop-address">서울 용산구 한강대로 405 용산아이파크몰 4F</p>
+          <div class="shop-notice">
+            <span class="notice-badge">안내</span>
+            날짜와 회차를 선택해 주세요
           </div>
-          <p class="shop-address">서울 강남구 테헤란로 123 2층</p>
         </div>
       </section>
 
       <div class="divider-thick"></div>
-
-      <section class="reserve-type">
-        <div class="type-tabs-inner">
-          <button class="type-tab active">방문 예약</button>
-          <button class="type-tab">포장 예약</button>
-        </div>
-      </section>
-      <div class="divider"></div>
 
       <section class="section-block">
         <h3 class="section-label">날짜 선택</h3>
@@ -350,15 +341,12 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
       <div class="divider"></div>
 
       <section class="section-block">
-        <h3 class="section-label">인원 선택</h3>
+        <h3 class="section-label">수량</h3>
         <div class="guest-row">
-          <span class="guest-label">성인</span>
-          <div class="guest-counter"><button class="cnt-btn">−</button><span class="cnt-num">2</span><button class="cnt-btn">+</button></div>
+          <span class="guest-label">입장권 <span class="guest-sub">(1인 1매)</span></span>
+          <div class="guest-counter"><button class="cnt-btn disabled">−</button><span class="cnt-num">1</span><button class="cnt-btn disabled">+</button></div>
         </div>
-        <div class="guest-row">
-          <span class="guest-label">아동 <span class="guest-sub">(36개월 이상)</span></span>
-          <div class="guest-counter"><button class="cnt-btn disabled">−</button><span class="cnt-num">0</span><button class="cnt-btn">+</button></div>
-        </div>
+        <p class="ticket-notice">기간 내 1인 1매 예약 가능 · 본인 확인 필수</p>
       </section>
       <div class="divider"></div>
 
@@ -414,9 +402,9 @@ OPEN_MARKER = "날짜와 회차를 선택해 주세요"</pre>
           <p class="result-sub">예약 확인 알림이 발송되었습니다</p>
           <div class="result-card">
             <div class="result-row"><span>예약번호</span><strong class="text-green" id="resultBookingId">-</strong></div>
-            <div class="result-row"><span>업체명</span><strong>라 쿠치나 다이닝</strong></div>
-            <div class="result-row"><span>날짜</span><strong>2026.12.14 (월) 18:00</strong></div>
-            <div class="result-row"><span>인원</span><strong id="resultParty">성인 2명</strong></div>
+            <div class="result-row"><span>업체명</span><strong>치이카와샵 용산점</strong></div>
+            <div class="result-row"><span>날짜/회차</span><strong id="resultDateTime">-</strong></div>
+            <div class="result-row"><span>수량</span><strong>입장권 1매</strong></div>
             <div class="result-row"><span>예약자</span><strong id="resultName">홍길동</strong></div>
           </div>
           <button class="btn-modal-primary" onclick="closeModal('modalSuccess')">확인</button>
@@ -658,7 +646,7 @@ DOM: BookingCompletionModalLegacy__date*
 // 완료 화면에 표시되는 데이터
 {
   "bookingId": "BK_20261214_003847",
-  "bizName": "라 쿠치나 다이닝",
+  "bizName": "치이카와샵 용산점",
   "bookingDateTime": "2026-12-14 18:00",
   "partySize": 2,
   "bookerName": "홍길동",
@@ -700,7 +688,7 @@ Event: BOOKING_CONFIRMED
                 <div class="noti-icon">🔔</div>
                 <div>
                   <strong>[네이버 예약] 예약 확정</strong>
-                  <p>라 쿠치나 다이닝 12/14(월) 18:00 성인 2명 예약이 확정되었습니다.</p>
+                  <p>치이카와샵 용산점 12/14(월) 18:00 성인 2명 예약이 확정되었습니다.</p>
                 </div>
               </div>
             </div>
@@ -963,7 +951,7 @@ _CLOSED_TEXT_PATTERNS = [
                 <div class="myplace-card">
                   <div class="myplace-status confirmed">예약 확정</div>
                   <div class="myplace-info">
-                    <strong>라 쿠치나 다이닝</strong>
+                    <strong>치이카와샵 용산점</strong>
                     <p>2026.12.14 (월) 18:00 · 성인 2명</p>
                     <p class="myplace-id">예약번호 BK_20261214_003847</p>
                   </div>
@@ -1096,7 +1084,7 @@ Event: BOOKING_CANCELLED
                 <div class="noti-icon">🔔</div>
                 <div>
                   <strong>[네이버 예약] 예약 취소 완료</strong>
-                  <p>라 쿠치나 다이닝 12/14(월) 18:00 예약이 취소되었습니다. 환불: 130,000원</p>
+                  <p>치이카와샵 용산점 12/14(월) 18:00 예약이 취소되었습니다. 환불: 130,000원</p>
                 </div>
               </div>
             </div>

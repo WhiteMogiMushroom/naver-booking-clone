@@ -250,9 +250,9 @@ const MockServer = {
         const booking = {
           bookingId,
           status: 'BOOKING_CONFIRMED',
-          bookingDateTime: '2026-12-14 18:00',
-          bizName: '라 쿠치나 다이닝',
-          partySize: input.partySize,
+          bookingDateTime: `${CalendarState.selectedDate} ${CalendarState.selectedSlotTime || '18:00'}`,
+          bizName: '치이카와샵 용산점',
+          quantity: 1,
           bookerName: input.bookerName,
         };
         this.existingBookings.push(booking);
@@ -342,7 +342,7 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
     bizItemId: MockServer.bizItemId,
     businessTypeId: MockServer.businessTypeId,
     selectedSlot: selSlotKey,
-    partySize: 2,
+    quantity: 1,
     bookerName: name,
     bookerPhone: phone.replace(/-/g, ''),
     agreements: { privacy: true, thirdParty: true },
@@ -361,7 +361,7 @@ document.getElementById('btnReserve').addEventListener('click', async () => {
     console.log(JSON.stringify(response, null, 2));
 
     document.getElementById('resultBookingId').textContent = booking.bookingId;
-    document.getElementById('resultParty').textContent = `성인 ${booking.partySize}명`;
+    document.getElementById('resultDateTime').textContent = `${CalendarState.selectedDate} ${CalendarState.selectedSlotTime || ''}`;
     document.getElementById('resultName').textContent = booking.bookerName;
     showModal('modalSuccess');
 
