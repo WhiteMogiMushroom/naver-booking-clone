@@ -477,13 +477,13 @@ function enterQueue() {
     String(now.getSeconds()).padStart(2, '0');
   document.getElementById('queueAccessTime').textContent = timeStr;
 
-  let queueNum = Math.floor(Math.random() * 3000) + 500;
+  let queueNum = Math.floor(Math.random() * 200) + 30;
   document.getElementById('queueNumber').textContent = queueNum;
 
   console.log('%c[대기열] 대기순번 발급: ' + queueNum, 'color: #FF8A00; font-weight: bold;');
 
   queueTimer = setInterval(() => {
-    const decrease = Math.floor(Math.random() * 80) + 20;
+    const decrease = Math.floor(Math.random() * 15) + 5;
     queueNum = Math.max(0, queueNum - decrease);
     document.getElementById('queueNumber').textContent = queueNum;
 
@@ -493,7 +493,7 @@ function enterQueue() {
       console.log('%c[대기열] 입장 완료! → 예약 페이지 전환', 'color: #03C75A; font-weight: bold;');
       simulatePage('open');
     }
-  }, 1000);
+  }, 300);
 }
 
 function simulatePage(state) {
