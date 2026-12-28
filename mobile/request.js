@@ -12,12 +12,15 @@ function setupForm() {
     toggle.setAttribute('aria-expanded', String(!list.hidden));
   });
   list.querySelectorAll('button').forEach((option) => {
-    option.addEventListener('click', () => {
+    const choose = () => {
       toggle.replaceChildren(el('span', 'value', option.textContent));
       toggle.dataset.value = option.textContent;
       list.hidden = true;
       toggle.setAttribute('aria-expanded', 'false');
-    });
+    };
+    option.addEventListener('click', choose);
+    // 실제 페이지는 React라서, 매크로가 직접 호출하는 onClick 속성을 똑같이 둔다
+    option.__reactProps$mock = { onClick: choose };
   });
 }
 
