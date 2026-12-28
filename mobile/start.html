@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>상황 선택 (테스트용 모의 페이지)</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body class="ko biz12">
+<p class="mock_notice">테스트용 모의 페이지입니다. 실제로 접수되지 않습니다.</p>
+<div id="root" class="user_app">
+  <section class="section">
+    <h1 class="result_title">테스트할 상황</h1>
+    <ul class="scenario_list">
+      <li><a href="index.html">바로 열린 페이지</a></li>
+      <li><a href="index.html" data-open-in="10">10초 뒤 오픈</a></li>
+      <li><a href="index.html" data-open-in="10" data-query="soldoutSec=22">10초 뒤 오픈, 22초 동안 차례로 매진</a></li>
+      <li><a href="index.html?queue=1">대기열을 거쳐 입장</a></li>
+      <li><a href="index.html?queue=1&amp;limit=15">대기열 입장 후 15초 만에 시간 초과</a></li>
+      <li><a href="index.html?login=0">로그인 필요</a></li>
+      <li><a href="index.html?form=1">확인 화면에 드롭다운 항목 있음</a></li>
+      <li><a href="index.html?result=soldout">제출할 때 마감됨</a></li>
+      <li><a href="index.html?result=ratelimit">제출할 때 요청 과다</a></li>
+      <li><a href="index.html?closed=1">운영하지 않는 페이지</a></li>
+    </ul>
+    <button type="button" class="btn_line" id="reset">내가 예약한 기록 지우기</button>
+    <p class="hint" id="resetDone" role="status"></p>
+  </section>
+  <footer class="Footer__root__CU1XV">이 페이지는 네이버와 관련이 없는 개인 테스트용 화면입니다.</footer>
+</div>
+<div id="modal-root"></div>
+<script src="config.js"></script>
+<script src="mock.js"></script>
+<script>
+  document.querySelectorAll('[data-open-in]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const openAt = Date.now() + Number(link.dataset.openIn) * 1000;
+      const query = link.dataset.query ? `&${link.dataset.query}` : '';
+      link.href = `index.html?openAt=${openAt}${query}`;
+    });
+  });
+  $('#reset').addEventListener('click', () => {
+    localStorage.removeItem(BOOKED_KEY);
+    $('#resetDone').textContent = '지웠습니다.';
+  });
+</script>
+</body>
+</html>

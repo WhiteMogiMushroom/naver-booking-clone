@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>예약 상세 (테스트용 모의 페이지)</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body class="ko biz12">
+<p class="mock_notice">테스트용 모의 페이지입니다. 실제로 접수되지 않습니다.</p>
+<div id="root" class="user_app">
+  <header class="BizItemHeader__root__-iUK2">
+    <a href="start.html" class="BizItemHeader__btn_back__KFOp8" data-click-code="bookingsummary.back"><svg viewBox="0 0 12 21" aria-hidden="true"><path d="M10.5 20.9L.1 10.5 10.5.1l1.4 1.4-9 9 9 9z"></path></svg><span class="blind">이전 페이지</span></a>
+    <h1 class="BizItemHeader__title__Ug2Av">예약 상세</h1>
+  </header>
+
+  <section class="section center">
+    <h2 class="result_title">예약이 완료되었습니다</h2>
+    <dl class="result_list">
+      <dt>예약번호</dt><dd id="bookingId"></dd>
+      <dt>상품</dt><dd id="itemName"></dd>
+      <dt>일정</dt><dd id="schedule"></dd>
+      <dt>예약자</dt><dd id="booker"></dd>
+    </dl>
+    <a class="btn_line" href="start.html">다른 상황 테스트하기</a>
+  </section>
+  <footer class="Footer__root__CU1XV">이 페이지는 네이버와 관련이 없는 개인 테스트용 화면입니다.</footer>
+</div>
+<div id="modal-root"></div>
+<script src="config.js"></script>
+<script src="mock.js"></script>
+<script>
+  $('#bookingId').textContent = params.get('bookingId') || '-';
+  $('#itemName').textContent = MOCK_CONFIG.bizItemName;
+  $('#schedule').textContent = dateFromUrl() && params.get('slot')
+    ? `${formatDate(dateFromUrl())} ${formatTime(params.get('slot'))}` : '-';
+  $('#booker').textContent = MOCK_CONFIG.booker.name;
+</script>
+</body>
+</html>
