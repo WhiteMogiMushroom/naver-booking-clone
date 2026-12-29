@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>로그인 (테스트용 모의 페이지)</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body class="ko biz12">
+<p class="mock_notice">테스트용 모의 페이지입니다. 실제로 접수되지 않습니다.</p>
+<div id="root" class="user_app">
+  <section class="section center full">
+    <h1 class="result_title">로그인이 필요합니다</h1>
+    <p class="hint">모의 화면이라 아이디와 비밀번호를 받지 않습니다.</p>
+    <button type="button" class="btn_primary" id="login">로그인한 상태로 계속</button>
+  </section>
+  <footer class="Footer__root__CU1XV">이 페이지는 네이버와 관련이 없는 개인 테스트용 화면입니다.</footer>
+</div>
+<div id="modal-root"></div>
+<script src="config.js"></script>
+<script src="mock.js"></script>
+<script>
+  $('#login').addEventListener('click', () => {
+    params.delete('login');
+    location.replace(`request.html?${params}`);
+  });
+</script>
+</body>
+</html>

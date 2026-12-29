@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>날짜·회차 선택 (테스트용 모의 페이지)</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body class="ko biz12">
+<p class="mock_notice">테스트용 모의 페이지입니다. 실제로 접수되지 않습니다.</p>
+<div id="root" class="user_app">
+  <div class="Toast__root__XL0qw" role="status"><div class="Toast__inner__-KaBc"></div></div>
+  <header class="BizItemHeader__root__-iUK2">
+    <a href="start.html" class="BizItemHeader__btn_back__KFOp8" data-click-code="bookingsummary.back"><svg viewBox="0 0 12 21" aria-hidden="true"><path d="M10.5 20.9L.1 10.5 10.5.1l1.4 1.4-9 9 9 9z"></path></svg><span class="blind">이전 페이지</span></a>
+    <h1 class="BizItemHeader__title__Ug2Av">예약</h1>
+  </header>
+
+  <section class="biz_summary">
+    <p class="biz_category"></p>
+    <h2 class="biz_name"></h2>
+    <p class="biz_address"></p>
+  </section>
+
+  <div class="Tab__list" role="tablist">
+    <button type="button" class="Tab__item" role="tab" data-tab="booking" aria-selected="true" aria-controls="panel-booking">예약하기</button>
+    <button type="button" class="Tab__item" role="tab" data-tab="detail" aria-selected="false" aria-controls="panel-detail">상세정보</button>
+    <button type="button" class="Tab__item" role="tab" data-tab="review" aria-selected="false" aria-controls="panel-review">리뷰</button>
+  </div>
+
+  <div id="panel-booking" role="tabpanel">
+    <div class="preopen" hidden>
+      <p class="preopen_title">오픈 준비 중</p>
+      <p><strong class="preopen_date"></strong> 예약오픈</p>
+      <p class="preopen_left" role="timer"></p>
+    </div>
+
+    <div class="booking" hidden>
+      <section class="section">
+        <h3 class="schedule_guide" aria-live="polite">날짜와 회차를 선택해 주세요.</h3>
+        <div class="MonthCalendar__root">
+          <div class="MonthCalendar__header">
+            <button type="button" class="MonthCalendar__btn_prev" data-click-code="calendar.prevmonth" aria-label="이전 달"><svg viewBox="0 0 12 21" aria-hidden="true"><path d="M10.5 20.9L.1 10.5 10.5.1l1.4 1.4-9 9 9 9z"></path></svg></button>
+            <strong class="MonthCalendar__calendar_title"></strong>
+            <button type="button" class="MonthCalendar__btn_next" data-click-code="calendar.nextmonth" aria-label="다음 달"><svg viewBox="0 0 12 21" aria-hidden="true"><path d="M10.5 20.9L.1 10.5 10.5.1l1.4 1.4-9 9 9 9z"></path></svg></button>
+          </div>
+          <table>
+            <thead><tr><th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead>
+            <tbody class="MonthCalendar__body"></tbody>
+          </table>
+        </div>
+        <div class="GridSlotPicker__root"></div>
+      </section>
+
+      <section class="section count_section" hidden>
+        <h3>수량</h3>
+        <div class="count_row">
+          <div><p class="price_name"></p><p class="price">0원</p></div>
+          <div class="counter">
+            <button type="button" disabled aria-label="수량 줄이기">−</button>
+            <span>1</span>
+            <button type="button" disabled aria-label="수량 늘리기">+</button>
+          </div>
+        </div>
+        <p class="hint">한 번에 1매만 선택할 수 있습니다.</p>
+      </section>
+
+      <section class="section">
+        <h3>예약 전 반드시 확인하세요!</h3>
+        <ul class="notice_list">
+          <li>기간 내 ID당 1회, 1매만 예약할 수 있습니다.</li>
+          <li>동반인도 각자 예약해야 합니다.</li>
+          <li>복수 계정이나 중복 예약은 취소될 수 있습니다.</li>
+          <li>입장할 때 신분증과 본인 명의의 예약 화면을 보여 주세요.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div id="panel-detail" role="tabpanel" hidden>
+    <section class="section">
+      <h3>위치</h3>
+      <p class="biz_address"></p>
+      <h3>이용 안내</h3>
+      <ul class="notice_list">
+        <li>선택한 회차 시작 10분 전부터 입장할 수 있습니다.</li>
+        <li>상품 구매는 예약자 본인만 가능합니다.</li>
+      </ul>
+    </section>
+  </div>
+  <div id="panel-review" role="tabpanel" hidden>
+    <section class="section"><p class="no_time">등록된 리뷰가 없습니다.</p></section>
+  </div>
+
+  <footer class="Footer__root__CU1XV">이 페이지는 네이버와 관련이 없는 개인 테스트용 화면입니다.</footer>
+  <div class="NextButton__step_area" hidden>
+    <button type="button" class="NextButton__btn_next" disabled>다음</button>
+  </div>
+</div>
+<div id="modal-root"></div>
+<script src="config.js"></script>
+<script src="mock.js"></script>
+<script src="item.js"></script>
+</body>
+</html>

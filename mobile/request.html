@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>예약 내용 확인 (테스트용 모의 페이지)</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body class="ko biz12">
+<p class="mock_notice">테스트용 모의 페이지입니다. 실제로 접수되지 않습니다.</p>
+<div id="root" class="user_app">
+  <div class="Toast__root__XL0qw" role="status"><div class="Toast__inner__-KaBc"></div></div>
+  <header class="BizItemHeader__root__-iUK2">
+    <button type="button" class="BizItemHeader__btn_back__KFOp8 go_back" data-click-code="bookingsummary.back"><svg viewBox="0 0 12 21" aria-hidden="true"><path d="M10.5 20.9L.1 10.5 10.5.1l1.4 1.4-9 9 9 9z"></path></svg><span class="blind">이전 페이지</span></button>
+    <h1 class="BizItemHeader__title__Ug2Av">예약하기</h1>
+  </header>
+
+  <div class="RequestForm__root__6x+37 RequestForm__has_header__pUxmt">
+    <section class="section">
+      <h3 class="RequestInfoSection__title__GoG3Z">아래 내용이 맞는지 확인해 주세요.</h3>
+      <div class="StatusCard__root__pPzna">
+        <div class="StatusCard__card_title__MHWmx"></div>
+        <ul class="StatusCard__card_info_list__msF7m">
+          <li class="StatusCard__card_info_item__d1eNW">
+            <div class="StatusCard__cell__90lVA">일정</div>
+            <div class="StatusCard__cell__90lVA"><div class="StatusCard__desc__JCpZY StatusCard__date__UWu63"><span class="StatusCard__time__FIJov"></span></div></div>
+          </li>
+        </ul>
+      </div>
+      <div class="ChargeList__txt__JwO1h">
+        <span class="ChargeList__name__PPwA0"></span>
+        <span class="ChargeList__price__vdIGh"><strong class="ChargeList__num__CgTu4">0원</strong></span>
+      </div>
+    </section>
+
+    <section class="section UserDetailsForm__root__Ni2eN" data-valid="details">
+      <h3 class="RequestForm__title__5C0Zi">예약자 정보</h3>
+      <div class="UserDetailsForm__booking_user_detail__j5SXx">
+        <div class="UserDetailsForm__name__ytX+W"></div>
+        <div class="UserDetailsForm__phone__sYjZH"><button type="button" class="UserDetailsForm__check_btn__7ayg3" data-click-code="userdetailsform.checkphone">연락처 확인</button></div>
+      </div>
+      <button type="button" class="fold" data-click-code="userdetailsform.visitordetails" aria-expanded="false" aria-controls="visitor">실제 방문자가 다르다면 정보를 추가해주세요.</button>
+      <div id="visitor" class="fold_body" hidden>모의 페이지에서는 방문자 정보를 받지 않습니다.</div>
+    </section>
+
+    <section class="section custom_form" hidden>
+      <h3>추가 정보</h3>
+      <p class="hint">본인 명의의 아이디로 예약하며, 유효한 신분증을 준비하겠습니다. (필수)</p>
+      <div class="Dropdown__root">
+        <button type="button" class="Dropdown__dropdown_btn" aria-expanded="false"><span class="placeholder">해당하는 항목을 선택해주세요.</span></button>
+        <div class="Dropdown__list" hidden>
+          <button type="button">아니오</button>
+          <button type="button">예, 확인했습니다</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section Seller__root__Cqy8l">
+      <button type="button" class="fold Seller__title__ZQwwZ" data-click-code="sellerinfo.fold" aria-expanded="false" aria-controls="seller">판매자 정보</button>
+      <div id="seller" class="fold_body" hidden><p class="seller_name"></p><p class="seller_address"></p></div>
+    </div>
+
+    <div class="section AgreementInfo__section_service_agreement__jCXVW" data-valid="agreement">
+      <div class="AgreementInfo__agreement_title__NcFoj">개인정보 수집 및 이용 안내</div>
+      <div class="AgreementInfo__agreement_title__NcFoj">개인정보 제3자 제공 동의</div>
+      <p class="AgreementDesc__section_inner__GsI+A">예약 서비스 이용을 위한 개인정보 제3자 제공 규정을 확인하였으며 이에 동의합니다.</p>
+    </div>
+  </div>
+
+  <footer class="Footer__root__CU1XV">이 페이지는 네이버와 관련이 없는 개인 테스트용 화면입니다.</footer>
+  <div class="RequestFooter__root__uAvzR">
+    <div class="RequestFooter__inner__DzCVp">
+      <button type="button" class="RequestFooter__link_back__QQqwF go_back" data-click-code="submitbutton.back">이전</button>
+      <button type="button" class="RequestFooter__btn_request__P31Pn" data-click-code="submitbutton.submit" aria-disabled="false">동의하고 예약하기</button>
+    </div>
+  </div>
+</div>
+<div id="modal-root"></div>
+<script src="config.js"></script>
+<script src="mock.js"></script>
+<script src="request.js"></script>
+</body>
+</html>
